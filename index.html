@@ -1,88 +1,72 @@
 
+
 <!DOCTYPE html>
 <html lang="pt">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#faf7ff">
-<title>Study — O teu espaço de aprendizagem</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study — Aprende ao teu ritmo</title>
 <style>
 *{box-sizing:border-box}
-:root{
- --bg:#faf8fd;--white:#fff;--purple:#9274d5;
- --light:#eee8fa;--pink:#f7e5ef;--text:#302b3b;
- --muted:#898393;--border:#eeeaf3;
-}
-body{margin:0;background:var(--bg);color:var(--text);
- font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-button{font:inherit;cursor:pointer}
+:root{--purple:#9274d5;--light:#f0eafa;--pink:#f8e9f1;--bg:#faf8fd;--text:#302b3b;--muted:#898393}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,textarea{font:inherit}
+button{cursor:pointer}
 .app{display:flex;min-height:100vh}
-.sidebar{width:230px;background:white;border-right:1px solid var(--border);
- padding:25px 17px;flex-shrink:0}
-.logo{font-size:25px;font-weight:800;color:#9274d5;margin:8px 10px 38px}
+.sidebar{width:230px;background:white;border-right:1px solid #eeeaf3;padding:25px 17px;flex-shrink:0}
+.logo{font-size:27px;font-weight:850;color:var(--purple);margin:8px 10px 38px}
 .logo span{color:#e5a8c9}
-.nav{display:flex;flex-direction:column;gap:8px}
-.nav button{border:0;background:transparent;text-align:left;padding:13px;
- border-radius:12px;color:#777181;font-weight:600}
-.nav button.active,.nav button:hover{background:#f0eafa;color:#8567c6}
-.main{flex:1;padding:30px 35px;max-width:1250px;margin:auto;width:100%}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.nav{display:grid;gap:8px}
+.nav button{border:0;background:white;text-align:left;padding:14px;border-radius:12px;color:#777181;font-weight:650}
+.nav button.active,.nav button:hover{background:var(--light);color:var(--purple)}
+.main{flex:1;padding:30px;max-width:1250px;margin:auto;width:100%}
+header{display:flex;align-items:center;justify-content:space-between;gap:15px}
 h1{font-size:27px;margin:0 0 7px}
-.sub{color:var(--muted);font-size:14px}
-.avatar{background:#eee5fa;border-radius:50%;width:43px;height:43px;
- display:grid;place-items:center;font-size:20px}
-.welcome{margin-top:27px;background:linear-gradient(115deg,#eee7fb,#f9e9f1);
- border-radius:22px;padding:27px;display:flex;justify-content:space-between;
- align-items:center;gap:15px}
-.welcome h2{margin:0 0 9px;font-size:23px}
-.welcome p{margin:0;color:#71677e}
-.welcome .art{font-size:58px}
-.section{margin-top:30px}
-.section-head{display:flex;justify-content:space-between;align-items:center;
- margin-bottom:15px}
-h3{margin:0;font-size:19px}
-.small{color:var(--muted);font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
-.card{background:white;border:1px solid var(--border);border-radius:17px;padding:19px}
-.subject-icon{font-size:26px;margin-bottom:12px}
-.card h4{margin:0 0 6px;font-size:16px}
-.card p{color:var(--muted);font-size:13px;margin:0}
-.progress{height:7px;background:#f0edf4;border-radius:20px;margin-top:16px;overflow:hidden}
-.progress span{display:block;height:100%;background:#a78bdc;border-radius:20px}
-.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.action{border:0;text-align:left;background:white;border:1px solid var(--border);
- border-radius:16px;padding:18px;color:var(--text)}
-.action b{display:block;margin:8px 0 5px}
-.action span{font-size:25px}
-.task{display:flex;align-items:center;gap:12px;padding:13px 0;
- border-bottom:1px solid var(--border)}
-.task:last-child{border:0}
-.task input{width:18px;height:18px;accent-color:#9274d5}
-.task label{flex:1;font-size:14px}
-.done{text-decoration:line-through;color:#aaa}
+h2{font-size:23px}
+h3{font-size:19px}
+.sub,.muted{color:var(--muted);font-size:14px}
+.avatar{background:var(--light);width:43px;height:43px;border-radius:50%;display:grid;place-items:center}
 .page{display:none}
 .page.active{display:block}
-.primary{border:0;background:#9274d5;color:white;border-radius:12px;
- padding:12px 18px;font-weight:650}
-.quiz-box{background:white;border:1px solid var(--border);padding:22px;
- border-radius:18px;margin-top:20px}
-.answer{display:block;width:100%;text-align:left;background:#faf8fd;
- border:1px solid var(--border);padding:14px;border-radius:12px;
- margin-top:10px;color:var(--text)}
-.answer:hover{border-color:#9274d5}
-#feedback{margin-top:15px;font-weight:650}
+.section{margin-top:30px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:16px}
+.card{background:white;border:1px solid #eeeaf3;border-radius:18px;padding:20px}
+.subject{cursor:pointer;transition:.2s}
+.subject:hover{border-color:var(--purple);transform:translateY(-2px)}
+.subject-icon{font-size:30px;margin-bottom:12px}
+.subject h3{margin:0 0 7px}
+.progress{height:7px;background:#eeeaf3;border-radius:10px;margin-top:17px;overflow:hidden}
+.progress span{display:block;height:100%;background:#a78bdc;border-radius:10px}
+.primary{border:0;background:var(--purple);color:white;padding:12px 17px;border-radius:12px;font-weight:650}
+.secondary{border:1px solid #e8e1f1;background:white;color:var(--purple);padding:11px 15px;border-radius:11px;font-weight:600}
+.welcome{margin-top:27px;background:linear-gradient(115deg,#eee7fb,#f9e9f1);border-radius:22px;padding:25px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.welcome p{margin-bottom:0;color:#71677e}
+.welcome .art{font-size:48px}
+.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:15px}
+.action{background:white;border:1px solid #eeeaf3;border-radius:16px;padding:18px;text-align:left;color:var(--text)}
+.action span{font-size:25px}
+.action b{display:block;margin:9px 0 5px}
+.detail-top{display:flex;align-items:center;gap:15px;margin-top:30px}
+.detail-icon{font-size:40px;background:var(--light);border-radius:17px;padding:12px}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin:25px 0 15px;padding-bottom:5px}
+.tabs button{white-space:nowrap;border:1px solid #eeeaf3;background:white;color:#777181;padding:11px 16px;border-radius:12px}
+.tabs button.active{background:var(--light);color:var(--purple);border-color:#e4d8f6}
+.content{background:white;border:1px solid #eeeaf3;border-radius:18px;padding:22px;min-height:220px}
+textarea{width:100%;min-height:140px;padding:14px;border:1px solid #e8e1f1;border-radius:12px;resize:vertical;color:var(--text);background:#fdfcff}
+.note-actions{display:flex;justify-content:flex-end;margin-top:10px}
+.topic{display:flex;gap:12px;align-items:center;padding:15px 0;border-bottom:1px solid #eeeaf3}
+.topic:last-child{border:0}
+.topic input{accent-color:var(--purple);width:19px;height:19px}
+.topic label{flex:1}
+.empty{padding:25px;text-align:center;color:var(--muted);line-height:1.6}
 .mobile-nav{display:none}
 @media(max-width:750px){
- .sidebar{display:none}
- .main{padding:22px 17px 95px}
- .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .welcome{padding:20px}
- .welcome .art{font-size:40px}
- .mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;
- background:white;border-top:1px solid var(--border);justify-content:space-around;
- padding:9px 3px calc(9px + env(safe-area-inset-bottom));z-index:5}
- .mobile-nav button{border:0;background:white;color:#827b8c;font-size:11px}
- .mobile-nav span{display:block;font-size:20px;margin-bottom:3px}
+.sidebar{display:none}
+.main{padding:22px 17px 95px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #eeeaf3;justify-content:space-around;padding:10px 3px calc(10px + env(safe-area-inset-bottom));z-index:5}
+.mobile-nav button{border:0;background:white;color:#827b8c;font-size:11px}
+.mobile-nav span{display:block;font-size:20px;margin-bottom:3px}
 }
 @media(max-width:390px){.grid{grid-template-columns:1fr}}
 </style>
@@ -92,75 +76,72 @@ h3{margin:0;font-size:19px}
 <aside class="sidebar">
  <div class="logo">study<span>.</span></div>
  <nav class="nav">
-  <button class="active" data-page="home">⌂ &nbsp; Início</button>
-  <button data-page="subjects">▤ &nbsp; Disciplinas</button>
-  <button data-page="tasks">☑ &nbsp; Tarefas</button>
-  <button data-page="games">✦ &nbsp; Jogos de estudo</button>
+  <button class="active" onclick="showPage('home')">⌂ &nbsp; Início</button>
+  <button onclick="showPage('subjects')">▤ &nbsp; Disciplinas</button>
+  <button onclick="showPage('tasks')">☑ &nbsp; Tarefas</button>
  </nav>
 </aside>
 <main class="main">
- <header class="top">
-  <div><h1 id="pageTitle">O teu espaço de estudo</h1>
-  <div class="sub">Aprender ao teu ritmo. Evoluir todos os dias.</div></div>
-  <div class="avatar">🌷</div>
- </header>
+<header>
+ <div><h1 id="pageTitle">O teu espaço de estudo</h1>
+ <div class="sub">Aprender ao teu ritmo. Evoluir todos os dias.</div></div>
+ <div class="avatar">🌷</div>
+</header>
 
- <section id="home" class="page active">
-  <div class="welcome">
-   <div><h2>Olá! Vamos aprender? ✨</h2>
-   <p>Pequenos passos também são progresso.</p></div>
-   <div class="art">📚</div>
-  </div>
-  <div class="section">
-   <div class="section-head"><h3>As tuas disciplinas</h3>
-   <span class="small">O teu percurso</span></div>
-   <div class="grid" id="homeSubjects"></div>
-  </div>
-  <div class="section">
-   <div class="section-head"><h3>O que queres fazer hoje?</h3></div>
-   <div class="actions">
-    <button class="action" onclick="showPage('subjects')"><span>📖</span><b>Estudar matéria</b><div class="small">Rever os conteúdos</div></button>
-    <button class="action" onclick="showPage('games')"><span>🧩</span><b>Jogar e aprender</b><div class="small">Testar conhecimentos</div></button>
-    <button class="action" onclick="showPage('tasks')"><span>📝</span><b>Ver tarefas</b><div class="small">Organizar o estudo</div></button>
-    <button class="action" onclick="showPage('games')"><span>⭐</span><b>Fazer uma revisão</b><div class="small">Praticar o que aprendeste</div></button>
-   </div>
-  </div>
- </section>
-
- <section id="subjects" class="page">
-  <div class="section"><h3>As minhas disciplinas 📚</h3>
-  <p class="sub">Escolhe uma disciplina para começares.</p>
-  <div class="grid" id="allSubjects"></div></div>
- </section>
-
- <section id="tasks" class="page">
-  <div class="section"><h3>As minhas tarefas ☑</h3>
-  <p class="sub">Marca cada tarefa quando terminares.</p>
-  <div class="card" id="taskList"></div>
+<section id="home" class="page active">
+ <div class="welcome">
+  <div><h2>Olá! Vamos aprender? ✨</h2>
+  <p>Pequenos passos também são progresso.</p></div>
+  <div class="art">📚</div>
  </div>
- </section>
+ <div class="section"><h3>As tuas disciplinas</h3>
+ <div class="grid" id="homeSubjects"></div></div>
+ <div class="section"><h3>O que queres fazer hoje?</h3>
+ <div class="actions">
+  <button class="action" onclick="showPage('subjects')"><span>📖</span><b>Estudar matéria</b><div class="muted">Explorar disciplinas</div></button>
+  <button class="action" onclick="showPage('tasks')"><span>📝</span><b>Ver tarefas</b><div class="muted">Organizar o estudo</div></button>
+ </div></div>
+</section>
 
- <section id="games" class="page">
-  <div class="section"><h3>Aprender a jogar 🧩</h3>
-  <p class="sub">Um pequeno desafio para exercitar a memória.</p>
-  <div class="quiz-box">
-   <div class="small" id="questionNumber">DESAFIO 1</div>
-   <h3 id="question" style="margin-top:15px">Qual é a disciplina que estuda o pensamento e o conhecimento?</h3>
-   <div id="answers"></div>
-   <div id="feedback"></div>
-   <button class="primary" id="next" style="margin-top:18px" hidden>Próxima pergunta →</button>
-   <div class="small" id="score" style="margin-top:15px"></div>
-  </div>
+<section id="subjects" class="page">
+ <div class="section">
+ <h2>As minhas disciplinas 📚</h2>
+ <p class="sub">Escolhe uma disciplina para acederes à tua área de estudo.</p>
+ <div class="grid" id="allSubjects"></div>
  </div>
- </section>
+</section>
+
+<section id="detail" class="page">
+ <button class="secondary" onclick="showPage('subjects')">← Todas as disciplinas</button>
+ <div class="detail-top">
+  <div class="detail-icon" id="detailIcon">📚</div>
+  <div><h2 id="detailName" style="margin:0 0 5px">Disciplina</h2>
+  <div class="muted" id="detailDescription"></div></div>
+ </div>
+ <div class="tabs">
+  <button class="active" data-tab="matter">📖 Matéria</button>
+  <button data-tab="summaries">📝 Resumos</button>
+  <button data-tab="notes">✏️ Apontamentos</button>
+  <button data-tab="exercises">🎯 Exercícios</button>
+  <button data-tab="exams">📄 Exames</button>
+ </div>
+ <div class="content" id="tabContent"></div>
+</section>
+
+<section id="tasks" class="page">
+ <div class="section"><h2>As minhas tarefas ☑</h2>
+ <p class="sub">Organiza o teu estudo.</p>
+ <div class="content" id="taskList"></div></div>
+</section>
 </main>
 </div>
+
 <nav class="mobile-nav">
  <button onclick="showPage('home')"><span>⌂</span>Início</button>
  <button onclick="showPage('subjects')"><span>📚</span>Matérias</button>
  <button onclick="showPage('tasks')"><span>☑</span>Tarefas</button>
- <button onclick="showPage('games')"><span>🧩</span>Jogos</button>
 </nav>
+
 <script>
 const subjects=[
  {name:"Filosofia",icon:"🏛️",description:"Pensamento e conhecimento",progress:35},
@@ -170,71 +151,71 @@ const subjects=[
  {name:"Inglês",icon:"🌍",description:"Língua inglesa",progress:25},
  {name:"Geografia",icon:"🌎",description:"Território e ambiente",progress:30}
 ];
-function subjectCard(s){
- return `<article class="card"><div class="subject-icon">${s.icon}</div>
- <h4>${s.name}</h4><p>${s.description}</p>
+let selected=null,activeTab="matter";
+function card(s){
+ return `<article class="card subject" onclick="openSubject('${s.name}')">
+ <div class="subject-icon">${s.icon}</div><h3>${s.name}</h3>
+ <p class="muted">${s.description}</p>
  <div class="progress"><span style="width:${s.progress}%"></span></div>
- <p style="margin-top:8px">${s.progress}% de progresso</p></article>`;
+ <p class="muted">${s.progress}% de progresso</p></article>`;
 }
-document.getElementById("homeSubjects").innerHTML=subjects.slice(0,3).map(subjectCard).join("");
-document.getElementById("allSubjects").innerHTML=subjects.map(subjectCard).join("");
-
-const tasks=["Rever a matéria de Filosofia","Praticar exercícios de MACS",
- "Estudar História A","Rever vocabulário de Inglês"];
-function renderTasks(){
- document.getElementById("taskList").innerHTML=tasks.map((t,i)=>
- `<div class="task"><input type="checkbox" id="task${i}">
- <label for="task${i}">${t}</label></div>`).join("");
- document.querySelectorAll(".task input").forEach(input=>{
- input.addEventListener("change",()=>input.nextElementSibling.classList.toggle("done",input.checked));
- });
-}
-renderTasks();
+document.getElementById("homeSubjects").innerHTML=subjects.slice(0,3).map(card).join("");
+document.getElementById("allSubjects").innerHTML=subjects.map(card).join("");
 
 function showPage(id){
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
  document.getElementById(id).classList.add("active");
- document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
- const titles={home:"O teu espaço de estudo",subjects:"As tuas disciplinas",tasks:"As tuas tarefas",games:"Jogos de estudo"};
+ const titles={home:"O teu espaço de estudo",subjects:"As tuas disciplinas",detail:selected?selected.name:"Disciplina",tasks:"As tuas tarefas"};
  document.getElementById("pageTitle").textContent=titles[id];
  window.scrollTo(0,0);
 }
-document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
-
-const questions=[
- {q:"Qual é a disciplina que estuda o pensamento e o conhecimento?",a:["Filosofia","Geografia","Inglês"],correct:0},
- {q:"Qual destes é um conceito associado a Descartes?",a:["Empirismo","Cogito","Utilitarismo"],correct:1},
- {q:"Qual é a língua oficial de Portugal?",a:["Espanhol","Francês","Português"],correct:2}
-];
-let current=0,points=0,answered=false;
-function loadQuestion(){
- answered=false;
- const q=questions[current];
- document.getElementById("questionNumber").textContent="DESAFIO "+(current+1)+" DE "+questions.length;
- document.getElementById("question").textContent=q.q;
- document.getElementById("feedback").textContent="";
- document.getElementById("next").hidden=true;
- document.getElementById("score").textContent="Respostas certas: "+points;
- document.getElementById("answers").innerHTML=q.a.map((a,i)=>
- `<button class="answer" data-answer="${i}">${a}</button>`).join("");
- document.querySelectorAll("[data-answer]").forEach(b=>b.addEventListener("click",()=>checkAnswer(Number(b.dataset.answer))));
+function openSubject(name){
+ selected=subjects.find(s=>s.name===name);
+ document.getElementById("detailIcon").textContent=selected.icon;
+ document.getElementById("detailName").textContent=selected.name;
+ document.getElementById("detailDescription").textContent=selected.description;
+ activeTab="matter";
+ document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab==="matter"));
+ renderTab();
+ showPage("detail");
 }
-function checkAnswer(i){
- if(answered)return;
- answered=true;
- const correct=questions[current].correct;
- if(i===correct){points++;document.getElementById("feedback").textContent="Muito bem! Resposta certa ✨";}
- else{document.getElementById("feedback").textContent="Vamos aprender: a resposta certa é "+questions[current].a[correct]+".";}
- document.querySelectorAll("[data-answer]").forEach(b=>b.disabled=true);
- document.getElementById("next").hidden=false;
- document.getElementById("next").textContent=current===questions.length-1?"Recomeçar ↻":"Próxima pergunta →";
+function renderTab(){
+ const box=document.getElementById("tabContent");
+ const key=selected.name+"-"+activeTab;
+ if(activeTab==="notes"){
+  box.innerHTML=`<h3>Os meus apontamentos ✏️</h3>
+  <p class="muted">Guarda aqui as tuas notas de ${selected.name}.</p>
+  <textarea id="notesArea" placeholder="Escreve os teus apontamentos..."></textarea>
+  <div class="note-actions"><button class="primary" onclick="saveNotes()">Guardar apontamentos</button></div>
+  <p class="muted" id="savedMessage"></p>`;
+  document.getElementById("notesArea").value=localStorage.getItem("study-"+key)||"";
+ }else{
+  const names={matter:"Matéria",summaries:"Resumos",exercises:"Exercícios",exams:"Exames nacionais"};
+  const descriptions={
+   matter:"Aqui vamos organizar os capítulos e conteúdos programáticos desta disciplina.",
+   summaries:"Aqui ficarão os resumos organizados por tema.",
+   exercises:"Aqui vamos colocar exercícios de prática e consolidação.",
+   exams:"Aqui vamos organizar exercícios de exames nacionais por disciplina e tema."
+  };
+  box.innerHTML=`<h3>${names[activeTab]} de ${selected.name}</h3>
+  <div class="empty"><div style="font-size:35px">📚</div>
+  <p>${descriptions[activeTab]}</p>
+  <p>Vamos acrescentar conteúdos rigorosos e organizados nesta área.</p></div>`;
+ }
 }
-document.getElementById("next").addEventListener("click",()=>{
- if(current===questions.length-1){current=0;points=0;}
- else current++;
- loadQuestion();
-});
-loadQuestion();
+function saveNotes(){
+ const key=selected.name+"-"+activeTab;
+ localStorage.setItem("study-"+key,document.getElementById("notesArea").value);
+ document.getElementById("savedMessage").textContent="✓ Apontamentos guardados neste dispositivo.";
+}
+document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>{
+ activeTab=b.dataset.tab;
+ document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));
+ renderTab();
+}));
+const tasks=["Rever a matéria de Filosofia","Praticar exercícios de MACS","Estudar História A","Rever vocabulário de Inglês"];
+document.getElementById("taskList").innerHTML=tasks.map((t,i)=>
+ `<div class="topic"><input type="checkbox" id="task${i}"><label for="task${i}">${t}</label></div>`).join("");
 </script>
 </body>
 </html>
