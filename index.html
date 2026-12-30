@@ -10,8 +10,7 @@
 *{box-sizing:border-box}
 :root{--purple:#9274d5;--light:#f0eafa;--pink:#f8e9f1;--bg:#faf8fd;--text:#302b3b;--muted:#898393}
 body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-button,textarea{font:inherit}
-button{cursor:pointer}
+button,input,select{font:inherit}button{cursor:pointer}
 .app{display:flex;min-height:100vh}
 .sidebar{width:230px;background:white;border-right:1px solid #eeeaf3;padding:25px 17px;flex-shrink:0}
 .logo{font-size:27px;font-weight:850;color:var(--purple);margin:8px 10px 38px}
@@ -21,13 +20,10 @@ button{cursor:pointer}
 .nav button.active,.nav button:hover{background:var(--light);color:var(--purple)}
 .main{flex:1;padding:30px;max-width:1250px;margin:auto;width:100%}
 header{display:flex;align-items:center;justify-content:space-between;gap:15px}
-h1{font-size:27px;margin:0 0 7px}
-h2{font-size:23px}
-h3{font-size:19px}
+h1{font-size:27px;margin:0 0 7px}h2{font-size:23px}h3{font-size:19px}
 .sub,.muted{color:var(--muted);font-size:14px}
 .avatar{background:var(--light);width:43px;height:43px;border-radius:50%;display:grid;place-items:center}
-.page{display:none}
-.page.active{display:block}
+.page{display:none}.page.active{display:block}
 .section{margin-top:30px}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:16px}
 .card{background:white;border:1px solid #eeeaf3;border-radius:18px;padding:20px}
@@ -44,26 +40,31 @@ h3{font-size:19px}
 .welcome .art{font-size:48px}
 .actions{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:15px}
 .action{background:white;border:1px solid #eeeaf3;border-radius:16px;padding:18px;text-align:left;color:var(--text)}
-.action span{font-size:25px}
-.action b{display:block;margin:9px 0 5px}
+.action span{font-size:25px}.action b{display:block;margin:9px 0 5px}
 .detail-top{display:flex;align-items:center;gap:15px;margin-top:30px}
 .detail-icon{font-size:40px;background:var(--light);border-radius:17px;padding:12px}
 .tabs{display:flex;gap:8px;overflow-x:auto;margin:25px 0 15px;padding-bottom:5px}
 .tabs button{white-space:nowrap;border:1px solid #eeeaf3;background:white;color:#777181;padding:11px 16px;border-radius:12px}
 .tabs button.active{background:var(--light);color:var(--purple);border-color:#e4d8f6}
 .content{background:white;border:1px solid #eeeaf3;border-radius:18px;padding:22px;min-height:220px}
-textarea{width:100%;min-height:140px;padding:14px;border:1px solid #e8e1f1;border-radius:12px;resize:vertical;color:var(--text);background:#fdfcff}
-.note-actions{display:flex;justify-content:flex-end;margin-top:10px}
+textarea,.field{width:100%;padding:13px;border:1px solid #e8e1f1;border-radius:12px;color:var(--text);background:#fdfcff}
+textarea{min-height:140px;resize:vertical}
+.field{margin:7px 0 15px}
+label{font-size:14px;font-weight:600}
+.form-card{background:white;border:1px solid #eeeaf3;border-radius:18px;padding:22px;margin-top:18px}
+.choice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:15px}
+.choice{background:white;border:1px solid #eeeaf3;border-radius:15px;padding:17px 10px;text-align:center;color:var(--text)}
+.choice.selected{border:2px solid var(--purple);background:var(--light)}
+.choice .emoji{font-size:27px;display:block;margin-bottom:8px}
 .topic{display:flex;gap:12px;align-items:center;padding:15px 0;border-bottom:1px solid #eeeaf3}
-.topic:last-child{border:0}
 .topic input{accent-color:var(--purple);width:19px;height:19px}
 .topic label{flex:1}
 .empty{padding:25px;text-align:center;color:var(--muted);line-height:1.6}
 .mobile-nav{display:none}
 @media(max-width:750px){
-.sidebar{display:none}
-.main{padding:22px 17px 95px}
+.sidebar{display:none}.main{padding:22px 17px 95px}
 .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.choice-grid{grid-template-columns:repeat(2,1fr)}
 .mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #eeeaf3;justify-content:space-around;padding:10px 3px calc(10px + env(safe-area-inset-bottom));z-index:5}
 .mobile-nav button{border:0;background:white;color:#827b8c;font-size:11px}
 .mobile-nav span{display:block;font-size:20px;margin-bottom:3px}
@@ -76,9 +77,10 @@ textarea{width:100%;min-height:140px;padding:14px;border:1px solid #e8e1f1;borde
 <aside class="sidebar">
  <div class="logo">study<span>.</span></div>
  <nav class="nav">
-  <button class="active" onclick="showPage('home')">⌂ &nbsp; Início</button>
-  <button onclick="showPage('subjects')">▤ &nbsp; Disciplinas</button>
-  <button onclick="showPage('tasks')">☑ &nbsp; Tarefas</button>
+  <button onclick="showPage('home')" id="nav-home" class="active">⌂ &nbsp; Início</button>
+  <button onclick="showPage('subjects')" id="nav-subjects">▤ &nbsp; Biblioteca</button>
+  <button onclick="showPage('tasks')" id="nav-tasks">☑ &nbsp; Tarefas</button>
+  <button onclick="showPage('profile')" id="nav-profile">⚙ &nbsp; Personalização</button>
  </nav>
 </aside>
 <main class="main">
@@ -94,25 +96,49 @@ textarea{width:100%;min-height:140px;padding:14px;border:1px solid #e8e1f1;borde
   <p>Pequenos passos também são progresso.</p></div>
   <div class="art">📚</div>
  </div>
- <div class="section"><h3>As tuas disciplinas</h3>
- <div class="grid" id="homeSubjects"></div></div>
+ <div class="section">
+  <h3>A tua biblioteca</h3>
+  <p class="muted" id="homeInfo">Personaliza o teu percurso de aprendizagem.</p>
+  <div class="grid" id="homeSubjects"></div>
+  <button class="primary" style="margin-top:17px" onclick="showPage('profile')">Personalizar o meu estudo</button>
+ </div>
  <div class="section"><h3>O que queres fazer hoje?</h3>
  <div class="actions">
-  <button class="action" onclick="showPage('subjects')"><span>📖</span><b>Estudar matéria</b><div class="muted">Explorar disciplinas</div></button>
+  <button class="action" onclick="showPage('subjects')"><span>📖</span><b>Explorar biblioteca</b><div class="muted">Ver as tuas disciplinas</div></button>
   <button class="action" onclick="showPage('tasks')"><span>📝</span><b>Ver tarefas</b><div class="muted">Organizar o estudo</div></button>
  </div></div>
 </section>
 
+<section id="profile" class="page">
+ <div class="section">
+ <h2>Personaliza o teu estudo 🌷</h2>
+ <p class="sub">Escolhe o teu percurso para criar uma biblioteca adaptada a ti.</p>
+ <div class="form-card">
+  <label>Nível de ensino</label>
+  <div class="choice-grid" id="levels"></div>
+  <div id="nextFields"></div>
+  <button class="primary" id="saveProfile" style="margin-top:15px" onclick="saveProfile()">Guardar e continuar</button>
+ </div>
+ </div>
+</section>
+
 <section id="subjects" class="page">
  <div class="section">
- <h2>As minhas disciplinas 📚</h2>
- <p class="sub">Escolhe uma disciplina para acederes à tua área de estudo.</p>
+ <h2>A tua biblioteca 📚</h2>
+ <p class="sub" id="libraryInfo">As disciplinas escolhidas aparecem aqui.</p>
+ <button class="secondary" onclick="showPage('profile')">⚙ Alterar percurso</button>
  <div class="grid" id="allSubjects"></div>
+ <div class="form-card">
+  <h3>Adicionar outra disciplina</h3>
+  <p class="muted">Podes acrescentar disciplinas que não estejam no catálogo.</p>
+  <input class="field" id="customSubject" placeholder="Nome da disciplina">
+  <button class="primary" onclick="addSubject()">+ Adicionar disciplina</button>
+ </div>
  </div>
 </section>
 
 <section id="detail" class="page">
- <button class="secondary" onclick="showPage('subjects')">← Todas as disciplinas</button>
+ <button class="secondary" onclick="showPage('subjects')">← Voltar à biblioteca</button>
  <div class="detail-top">
   <div class="detail-icon" id="detailIcon">📚</div>
   <div><h2 id="detailName" style="margin:0 0 5px">Disciplina</h2>
@@ -138,69 +164,160 @@ textarea{width:100%;min-height:140px;padding:14px;border:1px solid #e8e1f1;borde
 
 <nav class="mobile-nav">
  <button onclick="showPage('home')"><span>⌂</span>Início</button>
- <button onclick="showPage('subjects')"><span>📚</span>Matérias</button>
+ <button onclick="showPage('subjects')"><span>📚</span>Biblioteca</button>
  <button onclick="showPage('tasks')"><span>☑</span>Tarefas</button>
+ <button onclick="showPage('profile')"><span>⚙</span>Perfil</button>
 </nav>
 
 <script>
-const subjects=[
- {name:"Filosofia",icon:"🏛️",description:"Pensamento e conhecimento",progress:35},
- {name:"História A",icon:"🏰",description:"História e sociedade",progress:20},
- {name:"MACS",icon:"📊",description:"Matemática aplicada",progress:15},
- {name:"Português",icon:"📚",description:"Língua e literatura",progress:40},
- {name:"Inglês",icon:"🌍",description:"Língua inglesa",progress:25},
- {name:"Geografia",icon:"🌎",description:"Território e ambiente",progress:30}
+const catalog={
+ "1.º Ciclo":["Português","Matemática","Estudo do Meio","Inglês","Expressões Artísticas"],
+ "2.º Ciclo":["Português","Matemática","História e Geografia de Portugal","Ciências Naturais","Inglês","Educação Visual"],
+ "3.º Ciclo":["Português","Matemática","História","Geografia","Ciências Naturais","Físico-Química","Inglês","Francês","Educação Visual"],
+ "Secundário":{
+  "Ciências e Tecnologias":["Português","Filosofia","Matemática A","Física e Química A","Biologia e Geologia","Inglês"],
+  "Ciências Socioeconómicas":["Português","Filosofia","Matemática A","Economia A","Geografia A","Inglês"],
+  "Línguas e Humanidades":["Português","Filosofia","História A","Geografia A","MACS","Inglês"],
+  "Artes Visuais":["Português","Filosofia","Desenho A","Geometria Descritiva A","História da Cultura e das Artes","Inglês"]
+ },
+ "Profissional":["Português","Matemática","Inglês","Área de Integração","Tecnologias e disciplinas técnicas"],
+ "Superior":["Escolher curso e adicionar unidades curriculares"],
+ "Livre":["Idiomas","Programação","Ciências","Artes","Desenvolvimento pessoal"]
+};
+const icons={"Português":"📚","Matemática":"🔢","Matemática A":"📐","Filosofia":"🏛️","História A":"🏰","História":"🏰","Geografia":"🌎","Geografia A":"🌍","MACS":"📊","Inglês":"🌍","Francês":"🗣️","Físico-Química":"⚗️","Ciências Naturais":"🌱","Biologia e Geologia":"🧬","Física e Química A":"🔬","Economia A":"💶","Desenho A":"🎨","Geometria Descritiva A":"📏"};
+const levels=[
+ {name:"1.º Ciclo",emoji:"🧸",desc:"1.º ao 4.º ano"},
+ {name:"2.º Ciclo",emoji:"📚",desc:"5.º e 6.º ano"},
+ {name:"3.º Ciclo",emoji:"🎒",desc:"7.º ao 9.º ano"},
+ {name:"Secundário",emoji:"🏛️",desc:"10.º ao 12.º ano"},
+ {name:"Profissional",emoji:"🛠️",desc:"Cursos profissionais"},
+ {name:"Superior",emoji:"🎓",desc:"Universidade e politécnico"},
+ {name:"Livre",emoji:"🌍",desc:"Aprendizagem autónoma"}
 ];
-let selected=null,activeTab="matter";
-function card(s){
- return `<article class="card subject" onclick="openSubject('${s.name}')">
- <div class="subject-icon">${s.icon}</div><h3>${s.name}</h3>
- <p class="muted">${s.description}</p>
- <div class="progress"><span style="width:${s.progress}%"></span></div>
- <p class="muted">${s.progress}% de progresso</p></article>`;
+let profile=JSON.parse(localStorage.getItem("studyProfile")||"null");
+let selected=null,activeTab="matter",subjects=[];
+function loadSubjects(){
+ subjects=profile?JSON.parse(localStorage.getItem("studySubjects")||"[]"):[];
 }
-document.getElementById("homeSubjects").innerHTML=subjects.slice(0,3).map(card).join("");
-document.getElementById("allSubjects").innerHTML=subjects.map(card).join("");
-
 function showPage(id){
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
  document.getElementById(id).classList.add("active");
- const titles={home:"O teu espaço de estudo",subjects:"As tuas disciplinas",detail:selected?selected.name:"Disciplina",tasks:"As tuas tarefas"};
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+ const nav=document.getElementById("nav-"+id);
+ if(nav)nav.classList.add("active");
+ const titles={home:"O teu espaço de estudo",subjects:"A tua biblioteca",detail:selected?selected.name:"Disciplina",tasks:"As tuas tarefas",profile:"Personalização"};
  document.getElementById("pageTitle").textContent=titles[id];
  window.scrollTo(0,0);
+ if(id==="subjects")renderSubjects();
+ if(id==="home")renderHome();
+}
+function renderLevels(){
+ document.getElementById("levels").innerHTML=levels.map(l=>
+ `<button class="choice ${profile&&profile.level===l.name?"selected":""}" onclick="chooseLevel('${l.name}')"><span class="emoji">${l.emoji}</span><b>${l.name}</b><div class="muted">${l.desc}</div></button>`).join("");
+}
+function chooseLevel(name){
+ profile={...(profile||{}),level:name};
+ renderLevels();renderNextFields();
+}
+function renderNextFields(){
+ const box=document.getElementById("nextFields");
+ if(!profile||!profile.level){box.innerHTML="";return}
+ let html="";
+ if(["1.º Ciclo","2.º Ciclo","3.º Ciclo","Secundário"].includes(profile.level)){
+  let options=profile.level==="1.º Ciclo"?["1.º ano","2.º ano","3.º ano","4.º ano"]:
+  profile.level==="2.º Ciclo"?["5.º ano","6.º ano"]:
+  profile.level==="3.º Ciclo"?["7.º ano","8.º ano","9.º ano"]:["10.º ano","11.º ano","12.º ano"];
+  html+='<label>Ano escolar</label><select class="field" id="year">'+options.map(x=>`<option ${profile.year===x?"selected":""}>${x}</option>`).join("")+'</select>';
+ }
+ if(profile.level==="Secundário"){
+  html+='<label>Curso</label><select class="field" id="course">'+["Ciências e Tecnologias","Ciências Socioeconómicas","Línguas e Humanidades","Artes Visuais"].map(x=>`<option ${profile.course===x?"selected":""}>${x}</option>`).join("")+'</select>';
+ }
+ if(profile.level==="Profissional"){
+  html+='<label>Curso profissional</label><input class="field" id="course" placeholder="Ex.: Técnico de Gestão" value="'+(profile.course||"")+'">';
+  html+='<label>Ano</label><select class="field" id="year"><option>1.º ano</option><option>2.º ano</option><option>3.º ano</option></select>';
+ }
+ if(profile.level==="Superior"){
+  html+='<label>Grau académico</label><select class="field" id="degree">'+["CTeSP","Licenciatura","Mestrado","Doutoramento"].map(x=>`<option>${x}</option>`).join("")+'</select>';
+  html+='<label>Curso</label><input class="field" id="course" placeholder="Ex.: Engenharia Informática">';
+  html+='<label>Ano de curso</label><select class="field" id="year">'+["1.º ano","2.º ano","3.º ano","4.º ano","5.º ano","6.º ano"].map(x=>`<option>${x}</option>`).join("")+'</select>';
+  html+='<label>Instituição (opcional)</label><input class="field" id="institution" placeholder="Nome da universidade ou politécnico">';
+ }
+ if(profile.level==="Livre"){
+  html+='<label>Área de aprendizagem</label><input class="field" id="course" placeholder="Ex.: Programação, idiomas, arte...">';
+ }
+ box.innerHTML=html;
+}
+function saveProfile(){
+ if(!profile||!profile.level){alert("Escolhe primeiro o nível de ensino.");return}
+ const get=id=>document.getElementById(id)?.value||"";
+ profile.year=get("year")||profile.year||"";
+ profile.course=get("course")||profile.course||"";
+ profile.degree=get("degree")||profile.degree||"";
+ profile.institution=get("institution")||profile.institution||"";
+ localStorage.setItem("studyProfile",JSON.stringify(profile));
+ let list=[];
+ if(profile.level==="Superior"||profile.level==="Profissional"||profile.level==="Livre"){
+  list=[];
+ }else{
+  const data=catalog[profile.level];
+  list=Array.isArray(data)?data:(data[profile.course]||[]);
+ }
+ subjects=list.map(n=>({name:n,icon:icons[n]||"📘",description:profile.level+" · "+profile.year,progress:0}));
+ localStorage.setItem("studySubjects",JSON.stringify(subjects));
+ renderSubjects();renderHome();showPage("subjects");
+}
+function card(s){
+ return `<article class="card subject" onclick="openSubject('${s.name.replace(/'/g,"\\'")}')">
+ <div class="subject-icon">${s.icon}</div><h3>${s.name}</h3>
+ <p class="muted">${s.description||"A tua disciplina"}</p>
+ <div class="progress"><span style="width:${s.progress||0}%"></span></div>
+ <p class="muted">${s.progress||0}% de progresso</p></article>`;
+}
+function renderSubjects(){
+ loadSubjects();
+ document.getElementById("allSubjects").innerHTML=subjects.length?subjects.map(card).join(""):'<div class="empty">Ainda não tens disciplinas. Escolhe o teu percurso ou adiciona uma disciplina.</div>';
+ document.getElementById("libraryInfo").textContent=profile?profile.level+" · "+profile.year+" · "+(profile.course||profile.degree||"Percurso personalizado"):"Personaliza primeiro o teu percurso.";
+}
+function renderHome(){
+ loadSubjects();
+ document.getElementById("homeSubjects").innerHTML=subjects.slice(0,3).map(card).join("")||'<div class="empty">Escolhe o teu nível de ensino para começar.</div>';
+ document.getElementById("homeInfo").textContent=profile?profile.level+" · "+(profile.year||profile.degree||"Aprendizagem livre"):"A tua biblioteca ainda não está configurada.";
+}
+function addSubject(){
+ const input=document.getElementById("customSubject");
+ const name=input.value.trim();
+ if(!name)return alert("Escreve o nome da disciplina.");
+ loadSubjects();
+ if(subjects.some(s=>s.name.toLowerCase()===name.toLowerCase()))return alert("Esta disciplina já existe.");
+ subjects.push({name,icon:icons[name]||"📘",description:"Disciplina personalizada",progress:0});
+ localStorage.setItem("studySubjects",JSON.stringify(subjects));
+ input.value="";renderSubjects();renderHome();
 }
 function openSubject(name){
- selected=subjects.find(s=>s.name===name);
+ loadSubjects();selected=subjects.find(s=>s.name===name);
+ if(!selected)return;
  document.getElementById("detailIcon").textContent=selected.icon;
  document.getElementById("detailName").textContent=selected.name;
  document.getElementById("detailDescription").textContent=selected.description;
  activeTab="matter";
  document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab==="matter"));
- renderTab();
- showPage("detail");
+ renderTab();showPage("detail");
 }
 function renderTab(){
  const box=document.getElementById("tabContent");
  const key=selected.name+"-"+activeTab;
  if(activeTab==="notes"){
-  box.innerHTML=`<h3>Os meus apontamentos ✏️</h3>
-  <p class="muted">Guarda aqui as tuas notas de ${selected.name}.</p>
-  <textarea id="notesArea" placeholder="Escreve os teus apontamentos..."></textarea>
-  <div class="note-actions"><button class="primary" onclick="saveNotes()">Guardar apontamentos</button></div>
-  <p class="muted" id="savedMessage"></p>`;
+  box.innerHTML=`<h3>Os meus apontamentos ✏️</h3><textarea id="notesArea" placeholder="Escreve os teus apontamentos..."></textarea><div style="text-align:right;margin-top:10px"><button class="primary" onclick="saveNotes()">Guardar apontamentos</button></div><p class="muted" id="savedMessage"></p>`;
   document.getElementById("notesArea").value=localStorage.getItem("study-"+key)||"";
  }else{
-  const names={matter:"Matéria",summaries:"Resumos",exercises:"Exercícios",exams:"Exames nacionais"};
+  const names={matter:"Matéria",summaries:"Resumos",exercises:"Exercícios",exams:"Exames e provas"};
   const descriptions={
-   matter:"Aqui vamos organizar os capítulos e conteúdos programáticos desta disciplina.",
-   summaries:"Aqui ficarão os resumos organizados por tema.",
-   exercises:"Aqui vamos colocar exercícios de prática e consolidação.",
-   exams:"Aqui vamos organizar exercícios de exames nacionais por disciplina e tema."
+   matter:"Os conteúdos e capítulos desta disciplina serão organizados nesta área. Podes adicionar materiais à tua biblioteca à medida que forem preparados e verificados.",
+   summaries:"Aqui podes organizar os teus resumos de estudo.",
+   exercises:"Aqui ficarão exercícios de aprendizagem e consolidação.",
+   exams:"Aqui poderás organizar provas e exames oficiais por tema e ano."
   };
-  box.innerHTML=`<h3>${names[activeTab]} de ${selected.name}</h3>
-  <div class="empty"><div style="font-size:35px">📚</div>
-  <p>${descriptions[activeTab]}</p>
-  <p>Vamos acrescentar conteúdos rigorosos e organizados nesta área.</p></div>`;
+  box.innerHTML=`<h3>${names[activeTab]} de ${selected.name}</h3><div class="empty"><div style="font-size:35px">📚</div><p>${descriptions[activeTab]}</p></div>`;
  }
 }
 function saveNotes(){
@@ -213,9 +330,12 @@ document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()
  document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));
  renderTab();
 }));
-const tasks=["Rever a matéria de Filosofia","Praticar exercícios de MACS","Estudar História A","Rever vocabulário de Inglês"];
-document.getElementById("taskList").innerHTML=tasks.map((t,i)=>
- `<div class="topic"><input type="checkbox" id="task${i}"><label for="task${i}">${t}</label></div>`).join("");
+const tasks=["Organizar o estudo da semana","Rever os conteúdos estudados"];
+document.getElementById("taskList").innerHTML=tasks.map((t,i)=>`<div class="topic"><input type="checkbox" id="task${i}"><label for="task${i}">${t}</label></div>`).join("");
+renderLevels();renderNextFields();renderHome();renderSubjects();
+if(!profile)showPage("profile");
 </script>
 </body>
 </html>
+
+
