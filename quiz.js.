@@ -1,0 +1,344 @@
+
+(() => {
+  const questions = {
+    "Filosofia": {
+      "Descartes — O método": [
+        {
+          type: "choice",
+          question: "Qual é o objetivo principal do método de Descartes?",
+          options: [
+            "Encontrar conhecimentos seguros e verdadeiros",
+            "Defender todas as opiniões tradicionais",
+            "Evitar qualquer forma de dúvida"
+          ],
+          answer: 0,
+          explanation: "Descartes procura uma base segura para o conhecimento, através de um método que evite o erro.",
+          alternative: "Imagina que queres construir uma casa. Primeiro precisas de uma base sólida. Descartes procura uma base igualmente segura para o conhecimento."
+        },
+        {
+          type: "written",
+          question: "Qual é a primeira regra do método cartesiano?",
+          answers: ["evidencia", "regra da evidencia", "regra da evidência"],
+          expected: "A regra da evidência: aceitar apenas aquilo que se apresenta de forma clara e distinta.",
+          explanation: "A primeira regra consiste em não aceitar como verdadeiro aquilo que não seja evidente.",
+          alternative: "Antes de acreditares numa ideia, tens de ter razões claras para a considerar verdadeira."
+        }
+      ]
+    },
+    "História A": {
+      "Antigo Regime e absolutismo": [
+        {
+          type: "choice",
+          question: "Que característica define o absolutismo régio?",
+          options: [
+            "A concentração do poder nas mãos do rei",
+            "A eleição do rei pelo povo",
+            "A separação total dos poderes"
+          ],
+          answer: 0,
+          explanation: "No absolutismo, o rei concentra os principais poderes do Estado e justifica a sua autoridade através do direito divino.",
+          alternative: "O rei era a figura central do poder político e tinha uma autoridade muito ampla."
+        }
+      ]
+    },
+    "MACS": {
+      "Teoria dos grafos": [
+        {
+          type: "choice",
+          question: "O que representa um vértice num grafo?",
+          options: [
+            "Um ponto que representa um elemento",
+            "Uma ligação entre dois pontos",
+            "O peso total do grafo"
+          ],
+          answer: 0,
+          explanation: "Os vértices representam os elementos ou locais de um problema. As arestas representam as ligações.",
+          alternative: "Num mapa de cidades, cada cidade pode ser representada por um vértice e cada estrada por uma aresta."
+        },
+        {
+          type: "written",
+          question: "Como se chama a ligação entre dois vértices de um grafo?",
+          answers: ["aresta", "uma aresta"],
+          expected: "Aresta.",
+          explanation: "Uma aresta representa uma ligação entre dois vértices.",
+          alternative: "Se dois pontos estão ligados por uma linha, essa linha chama-se aresta."
+        }
+      ]
+    },
+    "Português": {
+      "Funções sintáticas": [
+        {
+          type: "choice",
+          question: "Na frase «A Maria ofereceu um livro ao João», qual é a função sintática de «ao João»?",
+          options: [
+            "Complemento direto",
+            "Complemento indireto",
+            "Sujeito"
+          ],
+          answer: 1,
+          explanation: "«Ao João» indica a quem foi oferecido o livro, desempenhando a função de complemento indireto.",
+          alternative: "Pergunta «ofereceu um livro a quem?». A resposta é «ao João», por isso é complemento indireto."
+        }
+      ]
+    },
+    "Inglês": {
+      "Climate change": [
+        {
+          type: "choice",
+          question: "What is a major greenhouse gas?",
+          options: [
+            "Carbon dioxide",
+            "Oxygen",
+            "Helium"
+          ],
+          answer: 0,
+          explanation: "Carbon dioxide is a greenhouse gas that contributes to global warming.",
+          alternative: "Carbon dioxide traps heat in the atmosphere, contributing to the greenhouse effect."
+        }
+      ]
+    }
+  };
+
+  const style = document.createElement("style");
+  style.textContent = `
+    .study-quiz{color:inherit;width:100%;padding:16px 0}
+    .study-quiz h2{font-size:23px;margin:8px 0}
+    .study-quiz p{line-height:1.55}
+    .study-quiz select,.study-quiz input{
+      width:100%;padding:13px;border:1px solid #ded5ed;
+      border-radius:12px;background:white;color:#302b3b;
+      font-size:15px;margin:7px 0 15px
+    }
+    .study-quiz button{
+      border:0;border-radius:12px;padding:12px 16px;
+      background:#9274d5;color:white;font-size:15px;
+      cursor:pointer;margin:5px 5px 5px 0
+    }
+    .study-quiz button.secondary{background:#f0eafa;color:#604a91}
+    .study-quiz .quiz-option{
+      display:block;width:100%;text-align:left;
+      background:#f5f1fb;color:#302b3b;border:1px solid #e6def2;
+      margin:9px 0;padding:14px
+    }
+    .study-quiz .correct{background:#e2f5e8!important;border:1px solid #55a96d!important;color:#205d32!important}
+    .study-quiz .wrong{background:#fde8e8!important;border:1px solid #dc7777!important;color:#922e2e!important}
+    .study-quiz .quiz-note{padding:14px;border-radius:12px;background:#f5f1fb;margin:14px 0}
+    .study-quiz .quiz-progress{height:8px;background:#eee7f6;border-radius:9px;overflow:hidden;margin:12px 0}
+    .study-quiz .quiz-progress span{display:block;height:100%;background:#9274d5}
+  `;
+  document.head.appendChild(style);
+
+  let subject = "";
+  let topic = "";
+  let index = 0;
+  let correctCount = 0;
+  let wrongQuestions = [];
+  let retryMode = false;
+  let answered = false;
+
+  function findTarget() {
+    return document.querySelector(
+      "#main-content, #content, .main-content, .page-content, main"
+    );
+  }
+
+  function render() {
+    const target = findTarget();
+    if (!target) {
+      console.warn("Study: não foi encontrado o espaço principal da página.");
+      return;
+    }
+
+    target.innerHTML = `<section class="study-quiz" id="studyQuiz"></section>`;
+    showSubjects();
+  }
+
+  function area() {
+    return document.getElementById("studyQuiz");
+  }
+
+  function showSubjects() {
+    area().innerHTML = `
+      <h2>🌷 Exercícios e quizzes</h2>
+      <p>Escolhe uma disciplina para começares a praticar.</p>
+      <label>Disciplina</label>
+      <select id="quizSubject">
+        <option value="">Escolher disciplina</option>
+        ${Object.keys(questions).map(s => `<option>${s}</option>`).join("")}
+      </select>
+      <button id="nextSubject">Continuar</button>
+    `;
+
+    document.getElementById("nextSubject").onclick = () => {
+      subject = document.getElementById("quizSubject").value;
+      if (!subject) return alert("Escolhe primeiro uma disciplina.");
+      showTopics();
+    };
+  }
+
+  function showTopics() {
+    area().innerHTML = `
+      <h2>${subject}</h2>
+      <p>Agora escolhe a matéria que estás a estudar.</p>
+      <select id="quizTopic">
+        <option value="">Escolher matéria</option>
+        ${Object.keys(questions[subject]).map(t => `<option>${t}</option>`).join("")}
+      </select>
+      <button id="startQuiz">Começar exercícios</button>
+      <button class="secondary" id="backSubjects">Voltar</button>
+    `;
+
+    document.getElementById("startQuiz").onclick = () => {
+      topic = document.getElementById("quizTopic").value;
+      if (!topic) return alert("Escolhe primeiro uma matéria.");
+      index = 0;
+      correctCount = 0;
+      wrongQuestions = [];
+      retryMode = false;
+      showQuestion();
+    };
+    document.getElementById("backSubjects").onclick = showSubjects;
+  }
+
+  function currentQuestions() {
+    return retryMode ? wrongQuestions : questions[subject][topic];
+  }
+
+  function showQuestion() {
+    answered = false;
+    const list = currentQuestions();
+
+    if (index >= list.length) {
+      if (!retryMode && wrongQuestions.length) {
+        area().innerHTML = `
+          <h2>Boa tentativa! 🌷</h2>
+          <p>Vamos repetir as perguntas que ficaram por acertar.</p>
+          <button id="retryQuiz">Repetir perguntas</button>
+        `;
+        document.getElementById("retryQuiz").onclick = () => {
+          retryMode = true;
+          index = 0;
+          showQuestion();
+        };
+        return;
+      }
+
+      area().innerHTML = `
+        <h2>🎉 Exercícios concluídos!</h2>
+        <p>Respondeste corretamente a ${correctCount} pergunta(s) nesta ronda.</p>
+        <p>${retryMode ? "Terminaste a repetição das perguntas." : "Continua a praticar para consolidares a matéria."}</p>
+        <button id="againQuiz">Recomeçar</button>
+        <button class="secondary" id="changeTopic">Escolher outra matéria</button>
+      `;
+      document.getElementById("againQuiz").onclick = () => {
+        index = 0;
+        correctCount = 0;
+        wrongQuestions = [];
+        retryMode = false;
+        showQuestion();
+      };
+      document.getElementById("changeTopic").onclick = showTopics;
+      return;
+    }
+
+    const q = list[index];
+    const total = list.length;
+
+    area().innerHTML = `
+      <p>${subject} · ${topic}</p>
+      <div class="quiz-progress"><span style="width:${((index + 1) / total) * 100}%"></span></div>
+      <p>Pergunta ${index + 1} de ${total}</p>
+      <h2>${q.question}</h2>
+      <div id="quizAnswers"></div>
+      <div id="quizFeedback"></div>
+    `;
+
+    const answers = document.getElementById("quizAnswers");
+
+    if (q.type === "choice") {
+      q.options.forEach((option, i) => {
+        const button = document.createElement("button");
+        button.className = "quiz-option";
+        button.textContent = option;
+        button.onclick = () => checkAnswer(i === q.answer, button, q);
+        answers.appendChild(button);
+      });
+    } else {
+      answers.innerHTML = `
+        <input id="writtenAnswer" placeholder="Escreve a tua resposta...">
+        <button id="checkWritten">Confirmar resposta</button>
+      `;
+      document.getElementById("checkWritten").onclick = () => {
+        const value = document.getElementById("writtenAnswer").value
+          .trim().toLowerCase()
+          .normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        const accepted = q.answers.map(a =>
+          a.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        );
+        checkAnswer(accepted.includes(value), null, q);
+      };
+    }
+  }
+
+  function checkAnswer(isCorrect, button, q) {
+    if (answered) return;
+    answered = true;
+
+    if (isCorrect) {
+      correctCount++;
+      if (button) button.classList.add("correct");
+    } else {
+      if (!wrongQuestions.includes(q)) wrongQuestions.push(q);
+      if (button) button.classList.add("wrong");
+    }
+
+    const feedback = document.getElementById("quizFeedback");
+    feedback.innerHTML = `
+      <div class="quiz-note">
+        <strong>${isCorrect ? "✓ Muito bem! Resposta correta." : "✗ Ainda não está correto."}</strong>
+        <p>${isCorrect ? "" : "Resposta esperada: " + q.expected || ""}</p>
+        <p><strong>Porquê?</strong> ${q.explanation}</p>
+        <div id="differentExplanation"></div>
+      </div>
+      <button id="nextQuestion">${index === currentQuestions().length - 1 ? "Terminar" : "Próxima pergunta"}</button>
+    `;
+
+    if (!isCorrect) {
+      const expected = q.type === "choice" ? q.options[q.answer] : q.expected;
+      feedback.querySelector(".quiz-note p").textContent = "Resposta correta: " + expected;
+    }
+
+    const explain = document.createElement("button");
+    explain.className = "secondary";
+    explain.textContent = "Explica de outra maneira";
+    explain.onclick = () => {
+      document.getElementById("differentExplanation").innerHTML =
+        `<p><strong>Outra explicação:</strong> ${q.alternative}</p>`;
+    };
+    document.getElementById("differentExplanation").appendChild(explain);
+
+    document.getElementById("nextQuestion").onclick = () => {
+      index++;
+      showQuestion();
+    };
+  }
+
+  const originalRenderTab = window.renderTab;
+  if (typeof originalRenderTab === "function") {
+    window.renderTab = function(...args) {
+      const result = originalRenderTab.apply(this, args);
+      const tab = String(window.activeTab || "").toLowerCase();
+      if (tab.includes("exercise") || tab.includes("exerc")) {
+        render();
+      }
+      return result;
+    };
+  }
+
+  document.addEventListener("click", event => {
+    const tab = event.target.closest("button, a");
+    if (tab && /exercícios|exercicios|exercises/i.test(tab.textContent || "")) {
+      setTimeout(() => render(), 50);
+    }
+  });
+})();
