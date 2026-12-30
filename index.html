@@ -4,553 +4,253 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Study — Aprende e diverte-te</title>
+<title>Study — Mundo dos Jogos</title>
 <style>
-:root{
- --purple:#9274d5;--deep:#7254b5;--pink:#f5dce9;--cream:#fffaf2;
- --bg:#faf8fd;--text:#352e40;--muted:#81798d;--green:#dff3df;
- --yellow:#fff0bd;--border:#eee7f5;--shadow:0 7px 25px #5b447015;
-}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Nunito,"Trebuchet MS",Arial,sans-serif}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer;border:0}
-.app{display:flex;min-height:100vh}
-.sidebar{width:230px;background:white;padding:25px 16px;border-right:1px solid var(--border);position:fixed;inset:0 auto 0 0;z-index:5}
-.logo{font-size:27px;font-weight:900;color:var(--deep);padding:8px 12px 25px}
-.logo span{color:#e6a5c4}
-.nav{display:grid;gap:8px}
-.nav button{background:transparent;text-align:left;padding:13px;border-radius:14px;color:#716980;font-weight:700}
-.nav button.active,.nav button:hover{background:#f0eafa;color:var(--deep)}
-.main{margin-left:230px;width:calc(100% - 230px);padding:28px;max-width:1500px}
-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px;gap:12px}
-h1{font-size:30px;margin:0 0 7px}
-h2{font-size:22px;margin:0 0 12px}
-h3{margin:0 0 8px}
-p{line-height:1.55}
-.small{color:var(--muted);font-size:14px}
-.page{display:none}.page.active{display:block}
-.card{background:white;border:1px solid var(--border);border-radius:22px;padding:20px;box-shadow:var(--shadow);margin-bottom:17px}
-.hero{background:linear-gradient(120deg,#eee7ff,#fff0f5);padding:28px;border-radius:25px;margin-bottom:20px}
-.hero h1{font-size:32px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
-.tile{background:white;border:1px solid var(--border);border-radius:20px;padding:20px;box-shadow:var(--shadow)}
-.tile .emoji{font-size:36px;margin-bottom:10px}
-.btn{background:var(--purple);color:white;padding:11px 17px;border-radius:13px;font-weight:800}
-.btn:hover{background:var(--deep)}
-.btn.secondary{background:#f0eafa;color:var(--deep)}
-.btn.pink{background:#f7e3ee;color:#9a5579}
-.btn.green{background:#dff3df;color:#39734a}
-.btn:disabled{opacity:.5;cursor:not-allowed}
-input,select,textarea{width:100%;padding:12px;border:1px solid #e6deef;border-radius:12px;background:white;color:var(--text);margin:6px 0 12px}
-textarea{min-height:100px;resize:vertical}
-label{font-weight:800;font-size:14px}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.row>*{flex:1}
-.pill{display:inline-block;background:#f0eafa;color:var(--deep);padding:6px 11px;border-radius:30px;font-size:12px;font-weight:800}
-.subject{cursor:pointer;transition:.15s}.subject:hover{transform:translateY(-3px)}
-.task{display:flex;align-items:center;gap:10px;padding:12px;border-bottom:1px solid var(--border)}
-.task.done .task-name{text-decoration:line-through;color:#999}
-.task-name{flex:1}
-.task button{background:#f6edf8;border-radius:9px;padding:8px}
-.game-banner{border-radius:24px;padding:23px;background:linear-gradient(135deg,#fff1d6,#fce5f0);margin-bottom:18px}
-.game-banner.purple{background:linear-gradient(135deg,#eee7ff,#e2f5e9)}
-.game-banner h2{font-size:25px}
-.game-screen{background:#fffaf1;border:2px solid #f1e4d3;border-radius:24px;padding:18px;min-height:280px}
-.map{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
-.map-node{min-height:105px;border:2px solid #eadcf5;background:#fff;border-radius:18px;padding:10px;text-align:center;font-weight:800}
-.map-node.locked{opacity:.45}
-.map-node.done{background:#e5f5e4;border-color:#a8d7a5}
-.map-node:not(:disabled):hover{transform:translateY(-2px)}
-.question{background:white;border:1px solid var(--border);border-radius:18px;padding:18px;margin:15px 0}
-.answer{display:block;width:100%;text-align:left;background:#f7f3fc;border:2px solid transparent;padding:12px;border-radius:12px;margin:8px 0}
-.answer:hover{border-color:var(--purple)}
-.answer.correct{background:#dff3df;border-color:#71bd7d}
-.answer.wrong{background:#ffe1e1;border-color:#e88b8b}
-.feedback{padding:13px;border-radius:13px;margin-top:12px;background:#f4effb}
-.feedback.good{background:#e4f5e5}.feedback.bad{background:#ffe8e8}
-.recipe-book{display:flex;gap:10px;flex-wrap:wrap}
-.recipe{background:#fff5df;padding:12px;border-radius:15px;min-width:120px}
-.runner{background:linear-gradient(#c9e8f7,#e9f5e9);border-radius:20px;padding:14px;text-align:center;overflow:hidden}
-.track{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:540px;margin:12px auto}
-.lane{height:170px;background:#d6d2d0;border:3px dashed #fff;border-radius:12px;position:relative;display:flex;flex-direction:column;justify-content:space-around;align-items:center;font-size:30px}
-.player{font-size:34px}
-.obstacle{font-size:27px}
-.runner-controls{display:flex;justify-content:center;gap:12px;margin:12px}
-.runner-controls button{width:65px;height:55px;font-size:23px}
-.hidden{display:none!important}
-.progress{height:10px;background:#eee7f5;border-radius:20px;overflow:hidden;margin:12px 0}
-.progress span{display:block;height:100%;background:#9c80df;width:0;transition:.2s}
-footer{color:#aaa;text-align:center;padding:25px;font-size:12px}
-@media(max-width:760px){
- .sidebar{width:100%;height:auto;inset:auto 0 0 0;padding:7px;border-right:0;border-top:1px solid var(--border)}
- .logo{display:none}.nav{display:flex;justify-content:space-around;gap:2px}
- .nav button{font-size:11px;text-align:center;padding:10px 5px;flex:1}
- .main{margin:0;width:100%;padding:17px 14px 90px}
- h1{font-size:25px}.hero h1{font-size:27px}
- .map{gap:7px}.map-node{font-size:12px;min-height:90px;padding:7px}
-}
+body{margin:0;font-family:Arial,sans-serif;background:#faf7ff;color:#352d46}
+header{background:#9274d5;color:white;padding:22px;text-align:center}
+h1{margin:0;font-size:27px}
+main{max-width:850px;margin:auto;padding:18px}
+.card{background:white;border-radius:20px;padding:20px;margin:15px 0;box-shadow:0 3px 14px #ddd6ed}
+h2{color:#8065c4}
+button,select{border:0;border-radius:12px;padding:13px;font-size:15px}
+button{background:#9274d5;color:white;cursor:pointer;margin:5px}
+button:hover{background:#7354b8}
+select{background:#f1eafa;width:100%;margin:8px 0}
+.option{display:block;width:100%;background:#f0eafa;color:#493b65;text-align:left}
+.option:hover{background:#dfd1f6}
+.hidden{display:none}
+.stats{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.stat{background:#f0eafa;padding:12px;border-radius:12px}
+#feedback{font-weight:bold;margin:15px 0}
+.map{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{background:#e8e0f7;color:#493b65;padding:25px 5px;border-radius:15px;text-align:center}
+.tile button{width:100%;margin:0}
+.small{color:#80768e;font-size:13px}
 </style>
 </head>
 <body>
-<div class="app">
-<aside class="sidebar">
- <div class="logo">study<span>.</span> ✿</div>
- <nav class="nav">
-  <button class="active" data-page="home">🏡 Início</button>
-  <button data-page="library">📚 Biblioteca</button>
-  <button data-page="games">🎮 Jogos</button>
-  <button data-page="quiz">📝 Quizzes</button>
-  <button data-page="tasks">📋 Tarefas</button>
-  <button data-page="tutor">💡 Tutor</button>
-  <button data-page="profile">⚙️ Perfil</button>
- </nav>
-</aside>
 
-<main class="main">
 <header>
- <div><h1 id="pageTitle">Olá! ✨</h1><div class="small" id="subtitle">O teu espaço para aprender ao teu ritmo.</div></div>
- <span class="pill" id="coinDisplay">🪙 0 moedas</span>
+<h1>🌸 Study — Mundo dos Jogos</h1>
+<p>Aprende, explora e conquista!</p>
 </header>
 
-<section class="page active" id="home">
- <div class="hero">
-  <h1>Aprender pode ser uma aventura! 🌷</h1>
-  <p>Estuda, explora mundos, completa missões e desbloqueia recompensas.</p>
-  <button class="btn" onclick="showPage('games')">Explorar os jogos →</button>
- </div>
- <div class="grid">
-  <div class="tile"><div class="emoji">🎮</div><h3>Jogos educativos</h3><p class="small">Aprende enquanto exploras e jogas.</p><button class="btn secondary" onclick="showPage('games')">Jogar</button></div>
-  <div class="tile"><div class="emoji">📝</div><h3>Quizzes</h3><p class="small">Testa os teus conhecimentos.</p><button class="btn secondary" onclick="showPage('quiz')">Começar</button></div>
-  <div class="tile"><div class="emoji">📋</div><h3>As minhas tarefas</h3><p class="small">Organiza o que tens para fazer.</p><button class="btn secondary" onclick="showPage('tasks')">Ver tarefas</button></div>
- </div>
- <div class="card" style="margin-top:18px"><h2>🌟 O teu progresso</h2><p id="homeStats">Ainda estás no início da tua aventura!</p></div>
-</section>
-
-<section class="page" id="library">
- <div class="card"><h2>📚 A minha biblioteca</h2><p class="small">As tuas disciplinas e apontamentos.</p>
- <div class="row"><input id="newSubject" placeholder="Adicionar disciplina..."><button class="btn" onclick="addSubject()">Adicionar</button></div>
- <div class="grid" id="subjectGrid"></div></div>
- <div class="card hidden" id="subjectPanel">
-  <button class="btn secondary" onclick="closeSubject()">← Voltar</button>
-  <h2 id="subjectTitle" style="margin-top:15px"></h2>
-  <div class="row" id="subjectTabs">
-   <button class="btn secondary" onclick="subjectTab('mat')">Matéria</button>
-   <button class="btn secondary" onclick="subjectTab('sum')">Resumos</button>
-   <button class="btn secondary" onclick="subjectTab('notes')">Apontamentos</button>
-  </div>
-  <textarea id="subjectText" placeholder="Escreve aqui e guarda os teus apontamentos..."></textarea>
-  <button class="btn" onclick="saveSubjectText()">Guardar</button>
- </div>
-</section>
-
-<section class="page" id="games">
- <div class="game-banner">
-  <span class="pill">NOVO MUNDO</span>
-  <h2>🍓 A Vila das Receitas</h2>
-  <p>Conhece os aldeões, descobre ingredientes, prepara receitas e decora a tua pequena pastelaria!</p>
-  <button class="btn" onclick="prepareGame('village')">Entrar na vila →</button>
- </div>
- <div class="game-banner purple">
-  <span class="pill">DESAFIO DE AVENTURA</span>
-  <h2>🚂 Corrida do Conhecimento</h2>
-  <p>Corre pelos carris, muda de pista, salta obstáculos, apanha moedas e responde a perguntas.</p>
-  <button class="btn" onclick="prepareGame('runner')">Começar corrida →</button>
- </div>
- <div class="card">
-  <h2>🎁 A tua coleção</h2>
-  <p>🪙 Moedas: <b id="collectionCoins">0</b></p>
-  <p>🥕 Ingredientes: <span id="ingredientCollection">Nenhum ainda</span></p>
-  <p>🏡 Decorações: <span id="decorationCollection">Nenhuma ainda</span></p>
-  <p>⚙️ Máquinas: <span id="machineCollection">Nenhuma ainda</span></p>
- </div>
- <div class="card"><h2>🧁 Receitas descobertas</h2><div class="recipe-book" id="recipeCollection">Ainda não descobriste receitas.</div></div>
-</section>
-
-<section class="page" id="gameSetup">
- <div class="card">
-  <button class="btn secondary" onclick="showPage('games')">← Jogos</button>
-  <h2 style="margin-top:15px">Antes de começar... 🌸</h2>
-  <p>Escolhe a disciplina e o tema que queres praticar neste jogo.</p>
-  <label>Disciplina</label><select id="gameSubject"></select>
-  <label>Matéria / tema</label><input id="gameTopic" placeholder="Ex.: Descartes, grafos, funções sintáticas...">
-  <button class="btn" onclick="startSelectedGame()">Vamos jogar! ✨</button>
- </div>
-</section>
-
-<section class="page" id="village">
- <div class="card">
-  <div class="row"><div><h2>🍓 A Vila das Receitas</h2><p class="small" id="villageTopic"></p></div><button class="btn secondary" onclick="showPage('games')">Sair</button></div>
-  <div class="game-screen">
-   <h3>🌼 Bem-vinda à vila!</h3>
-   <p>Os aldeões precisam da tua ajuda para preparar uma receita especial. Explora os locais e resolve os desafios para encontrares os ingredientes.</p>
-   <div class="map" id="villageMap"></div>
-   <div id="villageChallenge"></div>
-  </div>
- </div>
-</section>
-
-<section class="page" id="runner">
- <div class="card">
-  <div class="row"><div><h2>🚂 Corrida do Conhecimento</h2><p class="small" id="runnerTopic"></p></div><button class="btn secondary" onclick="showPage('games')">Sair</button></div>
-  <div class="runner">
-   <h3>Apanha as moedas! 🪙</h3>
-   <p>Usa as setas para mudar de pista e saltar. Responde às perguntas para ganhar moedas extra.</p>
-   <div class="track" id="track"></div>
-   <div class="runner-controls">
-    <button class="btn secondary" onclick="moveRunner(-1)">⬅️</button>
-    <button class="btn" onclick="jumpRunner()">⬆️</button>
-    <button class="btn secondary" onclick="moveRunner(1)">➡️</button>
-   </div>
-   <p id="runnerStatus">Pista 2 · Moedas: 0</p>
-   <button class="btn" onclick="runnerStep()">Avançar na corrida →</button>
-  </div>
-  <div id="runnerQuestion"></div>
- </div>
-</section>
-
-<section class="page" id="quiz">
- <div class="card">
-  <h2>📝 Centro de quizzes</h2>
-  <p class="small">Escolhe a disciplina e o tema. As perguntas erradas voltam a aparecer até conseguires acertar.</p>
-  <label>Disciplina</label><select id="quizSubject"></select>
-  <label>Matéria / tema</label><input id="quizTopic" placeholder="Ex.: Revolução Industrial, Descartes...">
-  <label>Tipo de perguntas</label>
-  <select id="quizType"><option value="all">Todas</option><option value="choice">Escolha múltipla</option><option value="written">Resposta escrita</option></select>
-  <button class="btn" onclick="startQuiz()">Começar quiz</button>
- </div>
- <div class="card hidden" id="quizArea"></div>
- <div class="card">
-  <h2>➕ Criar as minhas perguntas</h2>
-  <p class="small">Acrescenta perguntas da matéria que estás a dar na escola.</p>
-  <label>Disciplina</label><input id="customSubject" placeholder="Ex.: História A">
-  <label>Tema</label><input id="customTopic" placeholder="Ex.: Absolutismo">
-  <label>Pergunta</label><textarea id="customQuestion" placeholder="Escreve a pergunta..."></textarea>
-  <label>Opção A</label><input id="optA">
-  <label>Opção B</label><input id="optB">
-  <label>Opção C</label><input id="optC">
-  <label>Resposta correta (A, B ou C)</label><input id="customCorrect" maxlength="1" placeholder="A">
-  <label>Explicação</label><textarea id="customExplanation" placeholder="Porquê?"></textarea>
-  <button class="btn" onclick="addCustomQuestion()">Guardar pergunta</button>
- </div>
-</section>
-
-<section class="page" id="tasks">
- <div class="card">
-  <h2>📋 As minhas tarefas</h2>
-  <p class="small">Organiza o teu estudo e acompanha o que já concluíste.</p>
-  <label>Nova tarefa</label><input id="taskInput" placeholder="Ex.: Estudar Filosofia, fazer exercícios...">
-  <div class="row">
-   <input id="taskDate" type="date">
-   <button class="btn" onclick="addTask()">+ Acrescentar tarefa</button>
-  </div>
-  <div id="taskList"></div>
-  <p id="taskCount" class="small"></p>
- </div>
-</section>
-
-<section class="page" id="tutor">
- <div class="card">
-  <h2>💡 Tutor Study</h2>
-  <p class="small">Escreve o que estás a estudar ou cola um excerto da matéria. O tutor ajuda-te a organizar a explicação.</p>
-  <label>Disciplina</label><select id="tutorSubject"></select>
-  <label>O que não percebeste?</label><textarea id="tutorInput" placeholder="Escreve aqui a tua dúvida ou cola a matéria..."></textarea>
-  <label>Como queres a explicação?</label>
-  <select id="tutorStyle"><option value="simple">De forma muito simples</option><option value="example">Com um exemplo</option><option value="steps">Passo a passo</option></select>
-  <button class="btn" onclick="explainTutor()">Explicar ✨</button>
-  <div id="tutorAnswer" class="feedback hidden"></div>
- </div>
- <p class="small">Nota: este tutor é uma ferramenta básica integrada no site. Não é uma IA online e não consegue pesquisar automaticamente toda a matéria.</p>
-</section>
-
-<section class="page" id="profile">
- <div class="card">
-  <h2>⚙️ Personalizar o Study</h2>
-  <label>Nome</label><input id="profileName" placeholder="Como te queres chamar?">
-  <label>Nível de ensino</label>
-  <select id="profileLevel" onchange="updateYearOptions()">
-   <option>1.º Ciclo</option><option>2.º Ciclo</option><option>3.º Ciclo</option><option selected>Secundário</option><option>Profissional</option><option>Superior</option><option>Livre</option>
-  </select>
-  <label>Ano / curso</label><input id="profileYear" placeholder="Ex.: 11.º ano">
-  <label>Curso (se aplicável)</label><select id="profileCourse"><option>Línguas e Humanidades</option><option>Ciências e Tecnologias</option><option>Ciências Socioeconómicas</option><option>Artes Visuais</option><option>Outro</option></select>
-  <button class="btn" onclick="saveProfile()">Guardar perfil</button>
- </div>
-</section>
-
-<footer>Study · Aprende ao teu ritmo 🌷</footer>
-</main>
+<main>
+<div class="stats">
+<div class="stat">🪙 Moedas: <b id="coins">0</b></div>
+<div class="stat">⭐ Experiência: <b id="xp">0</b></div>
+<div class="stat">🏆 Nível: <b id="level">1</b></div>
 </div>
 
+<section id="home" class="card">
+<h2>🎮 Escolhe a tua aventura</h2>
+<p>Primeiro escolhe a disciplina:</p>
+<select id="subject" onchange="loadTopics()">
+<option value="">Escolher disciplina</option>
+<option>História A</option>
+<option>Filosofia</option>
+<option>MACS</option>
+<option>Português</option>
+<option>Inglês</option>
+</select>
+
+<p>Agora escolhe a matéria:</p>
+<select id="topic">
+<option value="">Primeiro escolhe a disciplina</option>
+</select>
+
+<button onclick="startGame()">Começar aventura ✨</button>
+</section>
+
+<section id="game" class="card hidden">
+<h2 id="gameTitle"></h2>
+<p id="progress"></p>
+<div class="card">
+<h3 id="question"></h3>
+<div id="answers"></div>
+<div id="feedback"></div>
+<button id="next" class="hidden" onclick="nextQuestion()">Continuar ➜</button>
+</div>
+</section>
+
+<section id="adventure" class="card hidden">
+<h2>🗺️ Explora o mundo Study</h2>
+<p>Escolhe uma localização para descobrir desafios!</p>
+<div class="map" id="map"></div>
+</section>
+
+<section id="reward" class="card hidden">
+<h2>🎉 Aventura concluída!</h2>
+<p id="rewardText"></p>
+<button onclick="backHome()">Escolher outra aventura</button>
+</section>
+</main>
+
 <script>
-const $=id=>document.getElementById(id);
-const defaultSubjects=["Português","Inglês","Filosofia","História A","Geografia","MACS","Matemática"];
-let subjects=JSON.parse(localStorage.getItem("studySubjects")||"null")||defaultSubjects;
-let tasks=JSON.parse(localStorage.getItem("studyTasks")||"[]");
-let profile=JSON.parse(localStorage.getItem("studyProfile")||"{}");
-let collection=JSON.parse(localStorage.getItem("studyCollection")||'{"coins":0,"ingredients":[],"decorations":[],"machines":[],"recipes":[]}');
-let customQuestions=JSON.parse(localStorage.getItem("studyQuestions")||"[]");
-let subjectNotes=JSON.parse(localStorage.getItem("studyNotes")||"{}");
-let currentSubject="",currentTab="mat",quizQuestions=[],quizIndex=0,quizCorrect=0,quizLocked=false;
-let selectedGame="",gameSubject="",gameTopic="",villageDone=[],runnerLane=1,runnerCoins=0,runnerCount=0,runnerJump=false,runnerQuestionIndex=0;
+const database = {
+"História A": {
+"Absolutismo": [
+["O que caracteriza o absolutismo?",["A concentração do poder no rei","A divisão do poder por eleições","O poder exclusivo do Parlamento"],0],
+["Que rei francês ficou associado ao absolutismo?",["Luís XIV","Carlos I","D. João IV"],0],
+["Que palácio simbolizou o poder de Luís XIV?",["Versalhes","Buckingham","Pena"],0],
+["Que teoria justificava a origem divina do poder real?",["Direito divino dos reis","Soberania popular","Contrato social"],0],
+["Qual era um objetivo do mercantilismo?",["Reforçar a economia do Estado","Eliminar o comércio externo","Acabar com as exportações"],0]
+],
+"Revolução Industrial": [
+["Em que país começou a Revolução Industrial?",["Inglaterra","Portugal","Espanha"],0],
+["Quem aperfeiçoou a máquina a vapor?",["James Watt","John Kay","Adam Smith"],0],
+["Que setor iniciou a industrialização?",["Têxtil","Automóvel","Informático"],0],
+["O que caracterizava a fábrica?",["Concentração de trabalhadores e máquinas","Produção exclusivamente doméstica","Ausência de máquinas"],0]
+]
+},
+"Filosofia": {
+"Descartes": [
+["Qual é a primeira regra do método cartesiano?",["Evidência","Enumeração","Síntese"],0],
+["Qual é a primeira certeza de Descartes?",["Penso, logo existo","Deus está morto","O mundo não existe"],0],
+["O que é a dúvida metódica?",["Duvidar para encontrar uma certeza","Duvidar sem objetivo","Aceitar todas as opiniões"],0],
+["Que tipo de ideias parecem nascer connosco?",["Inatas","Adventícias","Factícias"],0],
+["Qual é a substância pensante?",["Res cogitans","Res extensa","Matéria"],0]
+]
+},
+"MACS": {
+"Grafos": [
+["O que representa um vértice?",["Um ponto do grafo","Uma ligação","Um peso"],0],
+["O que representa uma aresta?",["Uma ligação entre vértices","Um caminho fechado","Um número isolado"],0],
+["O que é um grafo conexo?",["Um grafo em que existe caminho entre quaisquer dois vértices","Um grafo sem vértices","Um grafo sem arestas"],0],
+["O que procura o algoritmo de Kruskal?",["Uma árvore abrangente mínima","O maior circuito","O maior peso possível"],0],
+["O que representa o peso de uma aresta?",["O custo ou valor da ligação","O número de vértices","O nome do grafo"],0]
+]
+},
+"Português": {
+"Funções sintáticas": [
+["Qual é a função sintática do complemento direto?",["Completa o sentido do verbo transitivo direto","Indica sempre o lugar","Modifica o nome"],0],
+["Em «A Ana ofereceu flores à mãe», qual é o complemento indireto?",["À mãe","Flores","A Ana"],0],
+["Em «O João está feliz», qual é a função de «feliz»?",["Predicativo do sujeito","Complemento direto","Modificador"],0],
+["Que função desempenha «pelo professor» em «O texto foi escrito pelo professor»?",["Complemento agente da passiva","Complemento indireto","Predicativo"],0]
+]
+},
+"Inglês": {
+"Climate change": [
+["What is climate change?",["Long-term changes in climate patterns","A daily weather forecast","A type of plant"],0],
+["Which gas contributes to the greenhouse effect?",["Carbon dioxide","Oxygen only","Helium"],0],
+["What is renewable energy?",["Energy from naturally replenished sources","Energy from coal only","Energy from plastic"],0],
+["Which action helps the environment?",["Recycling","Wasting water","Burning more fossil fuels"],0]
+]
+}
+};
 
-const bank=[
- {s:"Filosofia",t:"Descartes",q:"Qual é a primeira certeza a que Descartes chega através da dúvida?",a:["Penso, logo existo.","O mundo existe.","Os sentidos nunca enganam."],c:0,e:"O cogito mostra que, mesmo que duvide de tudo, não posso duvidar de que estou a pensar e, por isso, existo."},
- {s:"Filosofia",t:"Descartes",q:"Que papel tem a dúvida metódica?",a:["Duvidar para encontrar uma certeza segura.","Provar que nada existe.","Rejeitar definitivamente a razão."],c:0,e:"A dúvida metódica é um instrumento para encontrar uma verdade absolutamente segura."},
- {s:"MACS",t:"grafos",q:"O que representa um vértice num grafo?",a:["Um ponto ou elemento.","O peso de uma aresta.","A solução final."],c:0,e:"Os vértices representam os elementos do problema e as arestas as ligações entre eles."},
- {s:"MACS",t:"árvore abrangente mínima",q:"Qual é o objetivo de uma árvore abrangente mínima?",a:["Ligar todos os vértices com o menor peso total.","Criar o maior número de ciclos.","Eliminar todos os vértices."],c:0,e:"Liga todos os vértices sem ciclos, minimizando a soma dos pesos das arestas."},
- {s:"História A",t:"absolutismo",q:"Qual era uma característica do absolutismo régio?",a:["Concentração do poder no rei.","Divisão igual do poder por todos.","Ausência de autoridade central."],c:0,e:"No absolutismo, o rei concentrava os principais poderes do Estado e justificava a sua autoridade de várias formas."},
- {s:"História A",t:"mercantilismo",q:"Qual era um objetivo das políticas mercantilistas?",a:["Reforçar a riqueza do Estado.","Eliminar o comércio externo.","Acabar com a produção nacional."],c:0,e:"O mercantilismo procurava reforçar a economia e a riqueza do Estado, promovendo exportações e protegendo a produção nacional."},
- {s:"Português",t:"funções sintáticas",q:"Na frase «A Maria ofereceu flores à mãe», qual é a função sintática de «à mãe»?",a:["Complemento indireto.","Complemento direto.","Predicativo do sujeito."],c:0,e:"«À mãe» indica a quem foram oferecidas as flores. É complemento indireto."},
- {s:"Geografia",t:"recursos endógenos",q:"O que são recursos endógenos?",a:["Recursos próprios de um território.","Recursos que existem apenas no estrangeiro.","Recursos sempre artificiais."],c:0,e:"São recursos existentes num território, ligados às suas características naturais, culturais ou humanas."},
- {s:"Matemática",t:"frações",q:"Quanto é 1/2 + 1/4?",a:["3/4","2/6","1/8"],c:0,e:"Transformamos 1/2 em 2/4. Depois somamos: 2/4 + 1/4 = 3/4."},
- {s:"Inglês",t:"climate change",q:"What does 'climate change' mean?",a:["Long-term changes in climate patterns.","A type of food.","A school subject."],c:0,e:"Climate change means long-term changes in temperatures and weather patterns."}
-];
+let questions=[],index=0,coins=0,xp=0;
+let currentTopic="";
 
-function saveAll(){
- localStorage.setItem("studySubjects",JSON.stringify(subjects));
- localStorage.setItem("studyTasks",JSON.stringify(tasks));
- localStorage.setItem("studyProfile",JSON.stringify(profile));
- localStorage.setItem("studyCollection",JSON.stringify(collection));
- localStorage.setItem("studyQuestions",JSON.stringify(customQuestions));
- localStorage.setItem("studyNotes",JSON.stringify(subjectNotes));
- updateDisplays();
+function loadTopics(){
+const subject=document.getElementById("subject").value;
+const topic=document.getElementById("topic");
+topic.innerHTML='<option value="">Escolher matéria</option>';
+if(database[subject]){
+Object.keys(database[subject]).forEach(t=>{
+let op=document.createElement("option");
+op.value=t;op.textContent=t;topic.appendChild(op);
+});
 }
-function showPage(id){
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- $(id).classList.add("active");
- document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
- const titles={home:"Olá! ✨",library:"A minha biblioteca",games:"O mundo dos jogos",quiz:"Quizzes",tasks:"As minhas tarefas",tutor:"Tutor Study",profile:"Personalizar"};
- $("pageTitle").textContent=titles[id]||"Vamos jogar!";
- $("subtitle").textContent=id==="games"?"Escolhe a tua aventura.": "O teu espaço para aprender ao teu ritmo.";
- if(id==="library")renderSubjects();
- if(id==="tasks")renderTasks();
- if(id==="games")updateDisplays();
-}
-document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
-
-function updateDisplays(){
- $("coinDisplay").textContent="🪙 "+collection.coins+" moedas";
- $("collectionCoins").textContent=collection.coins;
- $("ingredientCollection").textContent=collection.ingredients.join(", ")||"Nenhum ainda";
- $("decorationCollection").textContent=collection.decorations.join(", ")||"Nenhuma ainda";
- $("machineCollection").textContent=collection.machines.join(", ")||"Nenhuma ainda";
- $("recipeCollection").innerHTML=collection.recipes.length?collection.recipes.map(r=>`<div class="recipe">🧁 ${esc(r)}</div>`).join(""):"Ainda não descobriste receitas.";
- $("homeStats").textContent=`Já tens ${tasks.filter(t=>t.done).length} tarefas concluídas, ${collection.coins} moedas e ${collection.recipes.length} receitas descobertas.`;
-}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-
-function renderSubjects(){
- $("subjectGrid").innerHTML=subjects.map(s=>`<div class="tile subject" onclick="openSubject('${esc(s).replace(/'/g,"&#39;")}')"><div class="emoji">📖</div><h3>${esc(s)}</h3><span class="pill">Abrir disciplina →</span></div>`).join("");
-}
-function addSubject(){
- const s=$("newSubject").value.trim();if(!s)return;
- if(!subjects.includes(s))subjects.push(s);
- $("newSubject").value="";saveAll();renderSubjects();fillSubjectOptions();
-}
-function openSubject(s){
- currentSubject=s;$("subjectPanel").classList.remove("hidden");$("subjectTitle").textContent=s;subjectTab("notes");
-}
-function closeSubject(){$("subjectPanel").classList.add("hidden")}
-function subjectTab(tab){
- currentTab=tab;
- const key=currentSubject+"_"+tab;
- $("subjectText").value=subjectNotes[key]||"";
- $("subjectText").placeholder=tab==="mat"?"Regista a matéria desta disciplina...":tab==="sum"?"Escreve um resumo...":"Guarda os teus apontamentos...";
-}
-function saveSubjectText(){
- subjectNotes[currentSubject+"_"+currentTab]=$("subjectText").value;saveAll();alert("Apontamentos guardados! 🌷");
-}
-function fillSubjectOptions(){
- ["gameSubject","quizSubject","tutorSubject"].forEach(id=>{
-  $(id).innerHTML=subjects.map(s=>`<option>${esc(s)}</option>`).join("");
- });
-}
-function addTask(){
- const name=$("taskInput").value.trim();if(!name)return;
- tasks.push({id:Date.now(),name,date:$("taskDate").value,done:false});
- $("taskInput").value="";$("taskDate").value="";saveAll();renderTasks();
-}
-function toggleTask(id){tasks=tasks.map(t=>t.id===id?{...t,done:!t.done}:t);saveAll();renderTasks()}
-function deleteTask(id){tasks=tasks.filter(t=>t.id!==id);saveAll();renderTasks()}
-function renderTasks(){
- $("taskList").innerHTML=tasks.length?tasks.map(t=>`<div class="task ${t.done?"done":""}"><input type="checkbox" style="width:20px;margin:0" ${t.done?"checked":""} onchange="toggleTask(${t.id})"><div class="task-name">${esc(t.name)} ${t.date?`<div class="small">📅 ${esc(t.date)}</div>`:""}</div><button onclick="deleteTask(${t.id})">🗑️</button></div>`).join(""):"<p class='small'>Ainda não tens tarefas. Acrescenta a primeira! 🌼</p>";
- $("taskCount").textContent=`${tasks.filter(t=>t.done).length} de ${tasks.length} tarefas concluídas.`;
-}
-function saveProfile(){
- profile={name:$("profileName").value,level:$("profileLevel").value,year:$("profileYear").value,course:$("profileCourse").value};
- saveAll();alert("Perfil guardado! ✨");
 }
 
-function addCustomQuestion(){
- const s=$("customSubject").value.trim(),t=$("customTopic").value.trim(),q=$("customQuestion").value.trim();
- const opts=[$("optA").value.trim(),$("optB").value.trim(),$("optC").value.trim()];
- const c="ABC".indexOf($("customCorrect").value.trim().toUpperCase());
- if(!s||!q||opts.some(x=>!x)||c<0){alert("Preenche a disciplina, pergunta, três opções e resposta correta.");return}
- customQuestions.push({s,t,q,a:opts,c,e:$("customExplanation").value.trim()||"Revê a matéria e tenta explicar a resposta pelas tuas próprias palavras."});
- saveAll();alert("Pergunta guardada! 🌷");
- ["customSubject","customTopic","customQuestion","optA","optB","optC","customCorrect","customExplanation"].forEach(id=>$(id).value="");
+function startGame(){
+const subject=document.getElementById("subject").value;
+currentTopic=document.getElementById("topic").value;
+if(!subject||!currentTopic||!database[subject][currentTopic]){
+alert("Escolhe uma disciplina e uma matéria!");
+return;
 }
-function getQuestions(subject,topic){
- let all=[...bank,...customQuestions].filter(q=>q.s.toLowerCase()===subject.toLowerCase());
- if(topic.trim()){
-  const matched=all.filter(q=>(q.t||"").toLowerCase().includes(topic.toLowerCase())||topic.toLowerCase().includes((q.t||"").toLowerCase()));
-  if(matched.length)all=matched;
- }
- if(!all.length)all=[{s:subject,t:topic,q:`Qual é a ideia mais importante que deves compreender sobre ${topic||subject}?`,a:["Compreender os conceitos e saber aplicá-los.","Memorizar palavras sem as compreender.","Ignorar os exemplos."],c:0,e:"O mais importante é compreender os conceitos, relacioná-los com a matéria e saber aplicá-los em exercícios."}];
- return all;
-}
-function startQuiz(){
- const s=$("quizSubject").value,t=$("quizTopic").value;
- quizQuestions=getQuestions(s,t);
- if($("quizType").value==="written")quizQuestions=quizQuestions.map(q=>({...q,written:true}));
- if($("quizType").value==="choice")quizQuestions=quizQuestions.map(q=>({...q,written:false}));
- quizIndex=0;quizCorrect=0;quizLocked=false;
- $("quizArea").classList.remove("hidden");showPage("quiz");renderQuiz();
-}
-function renderQuiz(){
- if(quizIndex>=quizQuestions.length){
-  $("quizArea").innerHTML=`<h2>🎉 Quiz terminado!</h2><p>Respondeste corretamente a ${quizCorrect} perguntas.</p><button class="btn" onclick="startQuiz()">Jogar novamente</button>`;
-  return;
- }
- const q=quizQuestions[quizIndex];quizLocked=false;
- let html=`<span class="pill">Pergunta ${quizIndex+1} de ${quizQuestions.length}</span><div class="progress"><span style="width:${quizIndex/quizQuestions.length*100}%"></span></div><h3>${esc(q.q)}</h3>`;
- if(q.written)html+=`<input id="writtenAnswer" placeholder="Escreve a tua resposta..."><button class="btn" onclick="checkWritten()">Verificar</button>`;
- else html+=q.a.map((a,i)=>`<button class="answer" id="ans${i}" onclick="checkQuiz(${i})">${"ABC"[i]}. ${esc(a)}</button>`).join("");
- html+=`<div id="quizFeedback"></div>`;
- $("quizArea").innerHTML=html;
-}
-function checkQuiz(i){
- if(quizLocked)return;
- const q=quizQuestions[quizIndex],f=$("quizFeedback");
- if(i===q.c){
-  quizLocked=true;quizCorrect++;
-  $("ans"+i).classList.add("correct");
-  f.innerHTML=`<div class="feedback good">✅ Muito bem! Acertaste!<p><b>Porquê?</b> ${esc(q.e)}</p><button class="btn" onclick="nextQuiz()">Próxima pergunta →</button></div>`;
- }else{
-  $("ans"+i).classList.add("wrong");$("ans"+q.c).classList.add("correct");
-  f.innerHTML=`<div class="feedback bad">❌ Ainda não. A resposta correta é: <b>${esc(q.a[q.c])}</b>.<p><b>Porquê?</b> ${esc(q.e)}</p><button class="btn secondary" onclick="renderQuiz()">Tentar novamente</button></div>`;
- }
-}
-function checkWritten(){
- const q=quizQuestions[quizIndex],v=$("writtenAnswer").value.trim().toLowerCase();
- const correct=q.a[q.c].toLowerCase();
- if(v&&(v===correct||correct.includes(v)||v.includes(correct))){
-  quizCorrect++;$("quizFeedback").innerHTML=`<div class="feedback good">✅ Boa resposta!<p>${esc(q.e)}</p><button class="btn" onclick="nextQuiz()">Próxima pergunta →</button></div>`;
- }else{
-  $("quizFeedback").innerHTML=`<div class="feedback bad">Ainda não está correto. Resposta de referência: <b>${esc(correct)}</b><p>${esc(q.e)}</p><button class="btn secondary" onclick="renderQuiz()">Tentar novamente</button></div>`;
- }
-}
-function nextQuiz(){quizIndex++;renderQuiz()}
-
-function prepareGame(game){
- selectedGame=game;fillSubjectOptions();showPage("gameSetup");
-}
-function startSelectedGame(){
- gameSubject=$("gameSubject").value;gameTopic=$("gameTopic").value.trim()||"revisão geral";
- if(selectedGame==="village")startVillage();else startRunner();
+questions=database[subject][currentTopic];
+index=0;
+document.getElementById("home").classList.add("hidden");
+document.getElementById("reward").classList.add("hidden");
+document.getElementById("game").classList.remove("hidden");
+document.getElementById("adventure").classList.remove("hidden");
+document.getElementById("gameTitle").textContent="📚 "+subject+" — "+currentTopic;
+createMap();
+showQuestion();
 }
 
-const villagePlaces=[
- {name:"🏡 Casa da aldeã",person:"Marta, a pasteleira",lesson:"Uma receita começa por conhecer os ingredientes e perceber a função de cada um. Na matéria, também é importante identificar os conceitos principais.",ingredient:"🍓 Morangos",reward:"Morangos"},
- {name:"🌳 Jardim secreto",person:"Tomás, o jardineiro",lesson:"As pistas ajudam-nos a relacionar informações. Lê com atenção e procura as palavras-chave antes de responder.",ingredient:"🥚 Ovos",reward:"Ovos"},
- {name:"🛒 Mercado da vila",person:"Inês, a comerciante",lesson:"Organizar a informação por etapas facilita a resolução de problemas. Primeiro identifica o que sabes, depois o que procuras.",ingredient:"🌾 Farinha",reward:"Farinha"},
- {name:"🏭 Moinho antigo",person:"Rui, o inventor",lesson:"Cada elemento tem uma função. Compreender como as partes se relacionam ajuda a perceber o conjunto.",ingredient:"🥛 Leite",reward:"Leite"},
- {name:"🍯 Pomar",person:"Lia, a apicultora",lesson:"Rever os conceitos e aplicá-los a exemplos diferentes ajuda a consolidar a aprendizagem.",ingredient:"🍯 Mel",reward:"Mel"},
- {name:"🧁 Pastelaria",person:"Marta, a pasteleira",lesson:"Chegou a hora de juntar tudo! Para criar uma receita, precisamos de combinar os ingredientes pela ordem certa.",ingredient:"✨ Receita especial",reward:"Receita especial"}
-];
-function startVillage(){
- villageDone=[];$("villageTopic").textContent=gameSubject+" · "+gameTopic;
- $("villageChallenge").innerHTML="";
- renderVillageMap();showPage("village");
-}
-function renderVillageMap(){
- $("villageMap").innerHTML=villagePlaces.map((p,i)=>{
- const done=villageDone.includes(i),locked=i>0&&!villageDone.includes(i-1);
- return `<button class="map-node ${done?"done":""} ${locked?"locked":""}" ${locked?"disabled":""} onclick="visitVillage(${i})">${p.name}<br><small>${done?"✅ Concluído":locked?"🔒 Bloqueado":"📍 Explorar"}</small></button>`;
- }).join("");
-}
-function visitVillage(i){
- if(i>0&&!villageDone.includes(i-1))return;
- const p=villagePlaces[i],qs=getQuestions(gameSubject,gameTopic),q=qs[i%qs.length];
- $("villageChallenge").innerHTML=`
- <div class="question"><span class="pill">Missão ${i+1}</span><h3>${p.person} diz:</h3><p>${p.lesson}</p>
- <p><b>🔎 Pista:</b> Para encontrares ${p.ingredient}, responde à pergunta!</p>
- <h3>${esc(q.q)}</h3>
- ${q.a.map((a,n)=>`<button class="answer" onclick="answerVillage(${i},${n})">${"ABC"[n]}. ${esc(a)}</button>`).join("")}
- <div id="villageFeedback"></div></div>`;
-}
-function answerVillage(i,n){
- const p=villagePlaces[i],q=getQuestions(gameSubject,gameTopic)[i%getQuestions(gameSubject,gameTopic).length];
- const f=$("villageFeedback");
- if(n!==q.c){
-  f.innerHTML=`<div class="feedback bad">❌ Ainda não! A resposta certa é <b>${esc(q.a[q.c])}</b>.<p>${esc(q.e)}</p><button class="btn secondary" onclick="visitVillage(${i})">Tentar novamente</button></div>`;
-  return;
- }
- if(!villageDone.includes(i))villageDone.push(i);
- if(i<5){
-  if(!collection.ingredients.includes(p.reward))collection.ingredients.push(p.reward);
-  collection.coins+=10;
-  f.innerHTML=`<div class="feedback good">🎉 Acertaste! Encontraste ${p.ingredient}!<p>${esc(q.e)}</p><b>+10 moedas</b><p>Nova pista desbloqueada no mapa!</p><button class="btn" onclick="renderVillageMap()">Continuar a explorar</button></div>`;
- }else{
-  collection.recipes.push("Bolo especial da vila");
-  collection.coins+=30;
-  if(!collection.machines.includes("Forno mágico"))collection.machines.push("Forno mágico");
-  if(!collection.decorations.includes("Vasos de flores"))collection.decorations.push("Vasos de flores");
-  f.innerHTML=`<div class="feedback good">🧁 RECEITA CONCLUÍDA!<p>Preparaste o bolo especial da vila!</p><p>🎁 Recompensas: 30 moedas, forno mágico e vasos de flores!</p><button class="btn" onclick="showPage('games')">Ver recompensas</button></div>`;
- }
- saveAll();renderVillageMap();
+function showQuestion(){
+let q=questions[index];
+document.getElementById("progress").textContent=
+"Desafio "+(index+1)+" de "+questions.length;
+document.getElementById("question").textContent=q[0];
+document.getElementById("feedback").textContent="";
+document.getElementById("next").classList.add("hidden");
+let area=document.getElementById("answers");
+area.innerHTML="";
+q[1].forEach((answer,i)=>{
+let b=document.createElement("button");
+b.className="option";
+b.textContent=String.fromCharCode(65+i)+") "+answer;
+b.onclick=()=>checkAnswer(i);
+area.appendChild(b);
+});
 }
 
-function startRunner(){
- runnerLane=1;runnerCoins=0;runnerCount=0;runnerJump=false;runnerQuestionIndex=0;
- $("runnerTopic").textContent=gameSubject+" · "+gameTopic;
- $("runnerQuestion").innerHTML="";
- drawTrack();showPage("runner");
+function checkAnswer(choice){
+let correct=questions[index][2];
+let buttons=document.querySelectorAll(".option");
+buttons.forEach(b=>b.disabled=true);
+if(choice===correct){
+coins+=10;
+xp+=20;
+document.getElementById("feedback").textContent="🌟 Muito bem! Resposta correta! +10 moedas";
+}else{
+document.getElementById("feedback").textContent=
+"💜 Não foi desta vez! Resposta correta: "+questions[index][1][correct];
 }
-function drawTrack(){
- $("track").innerHTML=[0,1,2].map(i=>`<div class="lane">${i===runnerLane?'<span class="player">🏃</span>':""}<span class="obstacle">${i===((runnerCount+1)%3)?"🚧": "🪙"}</span></div>`).join("");
- $("runnerStatus").textContent=`Pista ${runnerLane+1} · Moedas: ${runnerCoins} · Distância: ${runnerCount*10} m`;
-}
-function moveRunner(d){runnerLane=Math.max(0,Math.min(2,runnerLane+d));drawTrack()}
-function jumpRunner(){runnerJump=true;$("runnerStatus").textContent="⬆️ Saltaste o obstáculo!";setTimeout(()=>{runnerJump=false;drawTrack()},500)}
-function runnerStep(){
- runnerCount++;
- if(runnerCount%3===0){
-  const qs=getQuestions(gameSubject,gameTopic),q=qs[runnerQuestionIndex%qs.length];runnerQuestionIndex++;
-  $("runnerQuestion").innerHTML=`<div class="question"><span class="pill">Pergunta durante a corrida</span><h3>${esc(q.q)}</h3>${q.a.map((a,i)=>`<button class="answer" onclick="runnerAnswer(${i})">${"ABC"[i]}. ${esc(a)}</button>`).join("")}<div id="runnerFeedback"></div></div>`;
- }else{
-  if(runnerCount%2===0){runnerCoins+=1;collection.coins+=1;saveAll()}
-  drawTrack();
- }
-}
-function runnerAnswer(i){
- const qs=getQuestions(gameSubject,gameTopic),q=qs[(runnerQuestionIndex-1)%qs.length],f=$("runnerFeedback");
- if(i===q.c){
-  runnerCoins+=5;collection.coins+=5;saveAll();
-  f.innerHTML=`<div class="feedback good">⭐ Resposta certa! +5 moedas!<p>${esc(q.e)}</p><button class="btn" onclick="runnerContinue()">Continuar corrida</button></div>`;
- }else{
-  f.innerHTML=`<div class="feedback bad">🚧 Resposta incorreta! A resposta certa é <b>${esc(q.a[q.c])}</b>.<p>${esc(q.e)}</p><button class="btn secondary" onclick="runnerContinue()">Continuar corrida</button></div>`;
- }
-}
-function runnerContinue(){$("runnerQuestion").innerHTML="";drawTrack()}
-
-function explainTutor(){
- const subject=$("tutorSubject").value,text=$("tutorInput").value.trim(),style=$("tutorStyle").value;
- if(!text){alert("Escreve primeiro a tua dúvida ou a matéria.");return}
- let intro=style==="simple"?"Vamos simplificar:":style==="example"?"Vamos pensar num exemplo:":"Vamos por etapas:";
- let answer=`<h3>📖 ${esc(subject)}</h3><p>${intro}</p><p><b>1. Ideia principal:</b> O texto ou dúvida que enviaste está relacionado com o tema que estás a estudar. Começa por identificar os conceitos e as palavras mais importantes.</p>`;
- if(style==="example")answer+=`<p><b>2. Exemplo:</b> Imagina uma situação concreta em que possas aplicar essa ideia. Pergunta a ti própria: «O que acontece? Porquê?»</p>`;
- if(style==="steps")answer+=`<p><b>2. Divide:</b> Separa a matéria em pequenas partes.</p><p><b>3. Relaciona:</b> Liga cada conceito a um exemplo.</p><p><b>4. Verifica:</b> Tenta explicar a ideia sem olhar para o texto.</p>`;
- answer+=`<p><b>O que escreveste:</b> ${esc(text)}</p><p>💡 <b>Agora tenta:</b> explica esta ideia numa frase, pelas tuas palavras. Se não conseguires, divide-a em partes mais pequenas.</p>`;
- $("tutorAnswer").innerHTML=answer;$("tutorAnswer").classList.remove("hidden");
+updateStats();
+document.getElementById("next").classList.remove("hidden");
 }
 
-function updateYearOptions(){}
-if(profile.name)$("profileName").value=profile.name;
-if(profile.level)$("profileLevel").value=profile.level;
-if(profile.year)$("profileYear").value=profile.year;
-if(profile.course)$("profileCourse").value=profile.course;
-fillSubjectOptions();renderTasks();renderSubjects();updateDisplays();
+function nextQuestion(){
+index++;
+if(index>=questions.length){
+finishGame();
+}else showQuestion();
+}
+
+function finishGame(){
+document.getElementById("game").classList.add("hidden");
+document.getElementById("adventure").classList.add("hidden");
+document.getElementById("reward").classList.remove("hidden");
+document.getElementById("rewardText").textContent=
+"Concluíste "+currentTopic+"! Ganhaste experiência e moedas. Continua a explorar!";
+}
+
+function createMap(){
+let map=document.getElementById("map");
+map.innerHTML="";
+["🏡 Aldeia","🍰 Cozinha","🌳 Floresta"].forEach((place,i)=>{
+let div=document.createElement("div");
+div.className="tile";
+let btn=document.createElement("button");
+btn.textContent=place;
+btn.onclick=()=>alert([
+"🏡 O aldeão diz: Aprende um conceito novo em cada desafio!",
+"🍰 Receita desbloqueada: bolo do conhecimento! Cada resposta certa é um ingrediente.",
+"🌳 Continua a responder para explorar novos lugares!"
+][i]);
+div.appendChild(btn);
+map.appendChild(div);
+});
+}
+
+function updateStats(){
+document.getElementById("coins").textContent=coins;
+document.getElementById("xp").textContent=xp;
+document.getElementById("level").textContent=1+Math.floor(xp/100);
+}
+
+function backHome(){
+document.getElementById("reward").classList.add("hidden");
+document.getElementById("home").classList.remove("hidden");
+}
+
 </script>
 </body>
 </html>
