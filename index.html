@@ -60,6 +60,11 @@ label{font-size:14px;font-weight:600}
 .topic input{accent-color:var(--purple);width:19px;height:19px}
 .topic label{flex:1}
 .empty{padding:25px;text-align:center;color:var(--muted);line-height:1.6}
+.subject-option{display:flex;align-items:center;gap:12px;padding:13px;margin:8px 0;background:#f8f4fd;border:1px solid #e8def5;border-radius:12px}
+.subject-option input{width:19px;height:19px;accent-color:var(--purple)}
+.remove{float:right;border:0;background:#f9e9f1;color:#b66c94;border-radius:8px;padding:6px 9px}
+.editor{display:none}
+.editor.open{display:block}
 .mobile-nav{display:none}
 @media(max-width:750px){
 .sidebar{display:none}.main{padding:22px 17px 95px}
@@ -83,6 +88,7 @@ label{font-size:14px;font-weight:600}
   <button onclick="showPage('profile')" id="nav-profile">⚙ &nbsp; Personalização</button>
  </nav>
 </aside>
+
 <main class="main">
 <header>
  <div><h1 id="pageTitle">O teu espaço de estudo</h1>
@@ -98,7 +104,7 @@ label{font-size:14px;font-weight:600}
  </div>
  <div class="section">
   <h3>A tua biblioteca</h3>
-  <p class="muted" id="homeInfo">Personaliza o teu percurso de aprendizagem.</p>
+  <p class="muted" id="homeInfo"></p>
   <div class="grid" id="homeSubjects"></div>
   <button class="primary" style="margin-top:17px" onclick="showPage('profile')">Personalizar o meu estudo</button>
  </div>
@@ -112,12 +118,12 @@ label{font-size:14px;font-weight:600}
 <section id="profile" class="page">
  <div class="section">
  <h2>Personaliza o teu estudo 🌷</h2>
- <p class="sub">Escolhe o teu percurso para criar uma biblioteca adaptada a ti.</p>
+ <p class="sub">Escolhe o teu percurso de aprendizagem.</p>
  <div class="form-card">
   <label>Nível de ensino</label>
   <div class="choice-grid" id="levels"></div>
   <div id="nextFields"></div>
-  <button class="primary" id="saveProfile" style="margin-top:15px" onclick="saveProfile()">Guardar e continuar</button>
+  <button class="primary" style="margin-top:15px" onclick="saveProfile()">Guardar e continuar</button>
  </div>
  </div>
 </section>
@@ -125,9 +131,20 @@ label{font-size:14px;font-weight:600}
 <section id="subjects" class="page">
  <div class="section">
  <h2>A tua biblioteca 📚</h2>
- <p class="sub" id="libraryInfo">As disciplinas escolhidas aparecem aqui.</p>
- <button class="secondary" onclick="showPage('profile')">⚙ Alterar percurso</button>
+ <p class="sub" id="libraryInfo"></p>
+
+ <button class="primary" onclick="toggleEditor()">✏️ Editar disciplinas</button>
+
+ <div class="form-card editor" id="subjectEditor">
+  <h3>Escolhe as tuas disciplinas</h3>
+  <p class="muted">Marca apenas as disciplinas que frequentas. Podes alterar a seleção sempre que quiseres.</p>
+  <div id="subjectChoices"></div>
+  <button class="primary" onclick="saveSubjectSelection()">Guardar alterações</button>
+ </div>
+
+ <h3 style="margin-top:28px">As minhas disciplinas</h3>
  <div class="grid" id="allSubjects"></div>
+
  <div class="form-card">
   <h3>Adicionar outra disciplina</h3>
   <p class="muted">Podes acrescentar disciplinas que não estejam no catálogo.</p>
@@ -177,14 +194,25 @@ const catalog={
  "Secundário":{
   "Ciências e Tecnologias":["Português","Filosofia","Matemática A","Física e Química A","Biologia e Geologia","Inglês"],
   "Ciências Socioeconómicas":["Português","Filosofia","Matemática A","Economia A","Geografia A","Inglês"],
-  "Línguas e Humanidades":["Português","Filosofia","História A","Geografia A","MACS","Inglês"],
+  "Línguas e Humanidades":["Português","Filosofia","História A","Geografia A","MACS","Inglês","Literatura Portuguesa","Aplicações Informáticas B"],
   "Artes Visuais":["Português","Filosofia","Desenho A","Geometria Descritiva A","História da Cultura e das Artes","Inglês"]
  },
  "Profissional":["Português","Matemática","Inglês","Área de Integração","Tecnologias e disciplinas técnicas"],
- "Superior":["Escolher curso e adicionar unidades curriculares"],
+ "Superior":[],
  "Livre":["Idiomas","Programação","Ciências","Artes","Desenvolvimento pessoal"]
 };
-const icons={"Português":"📚","Matemática":"🔢","Matemática A":"📐","Filosofia":"🏛️","História A":"🏰","História":"🏰","Geografia":"🌎","Geografia A":"🌍","MACS":"📊","Inglês":"🌍","Francês":"🗣️","Físico-Química":"⚗️","Ciências Naturais":"🌱","Biologia e Geologia":"🧬","Física e Química A":"🔬","Economia A":"💶","Desenho A":"🎨","Geometria Descritiva A":"📏"};
+
+const icons={
+ "Português":"📚","Matemática":"🔢","Matemática A":"📐",
+ "Filosofia":"🏛️","História A":"🏰","História":"🏰",
+ "Geografia":"🌎","Geografia A":"🌍","MACS":"📊",
+ "Inglês":"🌍","Francês":"🗣️","Físico-Química":"⚗️",
+ "Ciências Naturais":"🌱","Biologia e Geologia":"🧬",
+ "Física e Química A":"🔬","Economia A":"💶",
+ "Desenho A":"🎨","Geometria Descritiva A":"📏",
+ "Literatura Portuguesa":"📖","Aplicações Informáticas B":"💻"
+};
+
 const levels=[
  {name:"1.º Ciclo",emoji:"🧸",desc:"1.º ao 4.º ano"},
  {name:"2.º Ciclo",emoji:"📚",desc:"5.º e 6.º ano"},
@@ -194,11 +222,22 @@ const levels=[
  {name:"Superior",emoji:"🎓",desc:"Universidade e politécnico"},
  {name:"Livre",emoji:"🌍",desc:"Aprendizagem autónoma"}
 ];
+
 let profile=JSON.parse(localStorage.getItem("studyProfile")||"null");
 let selected=null,activeTab="matter",subjects=[];
+
 function loadSubjects(){
  subjects=profile?JSON.parse(localStorage.getItem("studySubjects")||"[]"):[];
 }
+
+function getAvailableSubjects(){
+ if(!profile)return [];
+ if(profile.level==="Superior")return [];
+ const data=catalog[profile.level];
+ if(Array.isArray(data))return data;
+ return data?.[profile.course]||[];
+}
+
 function showPage(id){
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
  document.getElementById(id).classList.add("active");
@@ -211,14 +250,18 @@ function showPage(id){
  if(id==="subjects")renderSubjects();
  if(id==="home")renderHome();
 }
+
 function renderLevels(){
  document.getElementById("levels").innerHTML=levels.map(l=>
  `<button class="choice ${profile&&profile.level===l.name?"selected":""}" onclick="chooseLevel('${l.name}')"><span class="emoji">${l.emoji}</span><b>${l.name}</b><div class="muted">${l.desc}</div></button>`).join("");
 }
+
 function chooseLevel(name){
  profile={...(profile||{}),level:name};
- renderLevels();renderNextFields();
+ renderLevels();
+ renderNextFields();
 }
+
 function renderNextFields(){
  const box=document.getElementById("nextFields");
  if(!profile||!profile.level){box.innerHTML="";return}
@@ -247,95 +290,230 @@ function renderNextFields(){
  }
  box.innerHTML=html;
 }
+
 function saveProfile(){
- if(!profile||!profile.level){alert("Escolhe primeiro o nível de ensino.");return}
+ if(!profile||!profile.level){
+  alert("Escolhe primeiro o nível de ensino.");
+  return;
+ }
+
  const get=id=>document.getElementById(id)?.value||"";
  profile.year=get("year")||profile.year||"";
  profile.course=get("course")||profile.course||"";
  profile.degree=get("degree")||profile.degree||"";
  profile.institution=get("institution")||profile.institution||"";
+
  localStorage.setItem("studyProfile",JSON.stringify(profile));
- let list=[];
- if(profile.level==="Superior"||profile.level==="Profissional"||profile.level==="Livre"){
-  list=[];
- }else{
-  const data=catalog[profile.level];
-  list=Array.isArray(data)?data:(data[profile.course]||[]);
- }
- subjects=list.map(n=>({name:n,icon:icons[n]||"📘",description:profile.level+" · "+profile.year,progress:0}));
+
+ // Mantém as disciplinas existentes, sem selecionar todas automaticamente.
+ loadSubjects();
+
+ const available=getAvailableSubjects();
+ subjects=subjects.filter(s=>
+  available.includes(s.name) ||
+  s.description==="Disciplina personalizada"
+ );
+
  localStorage.setItem("studySubjects",JSON.stringify(subjects));
- renderSubjects();renderHome();showPage("subjects");
+
+ renderSubjects();
+ renderHome();
+ showPage("subjects");
+ toggleEditor(true);
 }
+
 function card(s){
- return `<article class="card subject" onclick="openSubject('${s.name.replace(/'/g,"\\'")}')">
- <div class="subject-icon">${s.icon}</div><h3>${s.name}</h3>
+ const name=encodeURIComponent(s.name);
+ return `<article class="card subject" onclick="openSubject(decodeURIComponent('${name}'))">
+ <button class="remove" onclick="event.stopPropagation();removeSubject('${name}')">Retirar</button>
+ <div class="subject-icon">${s.icon}</div>
+ <h3>${s.name}</h3>
  <p class="muted">${s.description||"A tua disciplina"}</p>
  <div class="progress"><span style="width:${s.progress||0}%"></span></div>
- <p class="muted">${s.progress||0}% de progresso</p></article>`;
+ <p class="muted">${s.progress||0}% de progresso</p>
+ </article>`;
 }
+
 function renderSubjects(){
  loadSubjects();
- document.getElementById("allSubjects").innerHTML=subjects.length?subjects.map(card).join(""):'<div class="empty">Ainda não tens disciplinas. Escolhe o teu percurso ou adiciona uma disciplina.</div>';
- document.getElementById("libraryInfo").textContent=profile?profile.level+" · "+profile.year+" · "+(profile.course||profile.degree||"Percurso personalizado"):"Personaliza primeiro o teu percurso.";
+
+ document.getElementById("allSubjects").innerHTML=
+ subjects.length?subjects.map(card).join(""):
+ '<div class="empty">Ainda não tens disciplinas selecionadas. Carrega em «Editar disciplinas» para começar.</div>';
+
+ document.getElementById("libraryInfo").textContent=
+ profile?profile.level+" · "+(profile.year||profile.degree||"")+" · "+(profile.course||"Percurso personalizado"):"Personaliza primeiro o teu percurso.";
+
+ renderSubjectChoices();
 }
+
 function renderHome(){
  loadSubjects();
- document.getElementById("homeSubjects").innerHTML=subjects.slice(0,3).map(card).join("")||'<div class="empty">Escolhe o teu nível de ensino para começar.</div>';
- document.getElementById("homeInfo").textContent=profile?profile.level+" · "+(profile.year||profile.degree||"Aprendizagem livre"):"A tua biblioteca ainda não está configurada.";
+ document.getElementById("homeSubjects").innerHTML=
+ subjects.slice(0,3).map(card).join("")||
+ '<div class="empty">A tua biblioteca está vazia. Escolhe as tuas disciplinas para começar.</div>';
+
+ document.getElementById("homeInfo").textContent=
+ profile?profile.level+" · "+(profile.year||profile.degree||"Aprendizagem livre"):"A tua biblioteca ainda não está configurada.";
 }
+
+function toggleEditor(force){
+ const editor=document.getElementById("subjectEditor");
+ if(force===true)editor.classList.add("open");
+ else editor.classList.toggle("open");
+ renderSubjectChoices();
+}
+
+function renderSubjectChoices(){
+ const box=document.getElementById("subjectChoices");
+ if(!box)return;
+
+ loadSubjects();
+ const available=getAvailableSubjects();
+
+ const all=[...new Set([...available,...subjects.map(s=>s.name)])];
+
+ if(!all.length){
+  box.innerHTML='<p class="muted">Neste percurso podes adicionar as tuas disciplinas manualmente.</p>';
+  return;
+ }
+
+ box.innerHTML=all.map(name=>{
+  const checked=subjects.some(s=>s.name===name);
+  return `<label class="subject-option">
+   <input type="checkbox" value="${name.replace(/"/g,"&quot;")}" ${checked?"checked":""}>
+   <span>${name}</span>
+  </label>`;
+ }).join("");
+}
+
+function saveSubjectSelection(){
+ const selectedNames=[
+  ...document.querySelectorAll('#subjectChoices input:checked')
+ ].map(input=>input.value);
+
+ const old=[...subjects];
+
+ subjects=selectedNames.map(name=>{
+  return old.find(s=>s.name===name)||{
+   name,
+   icon:icons[name]||"📘",
+   description:"Disciplina personalizada",
+   progress:0
+  };
+ });
+
+ localStorage.setItem("studySubjects",JSON.stringify(subjects));
+
+ renderSubjects();
+ renderHome();
+ toggleEditor(false);
+ alert("As tuas disciplinas foram guardadas!");
+}
+
 function addSubject(){
  const input=document.getElementById("customSubject");
  const name=input.value.trim();
+
  if(!name)return alert("Escreve o nome da disciplina.");
+
  loadSubjects();
- if(subjects.some(s=>s.name.toLowerCase()===name.toLowerCase()))return alert("Esta disciplina já existe.");
- subjects.push({name,icon:icons[name]||"📘",description:"Disciplina personalizada",progress:0});
+
+ if(subjects.some(s=>s.name.toLowerCase()===name.toLowerCase())){
+  return alert("Esta disciplina já existe.");
+ }
+
+ subjects.push({
+  name,
+  icon:icons[name]||"📘",
+  description:"Disciplina personalizada",
+  progress:0
+ });
+
  localStorage.setItem("studySubjects",JSON.stringify(subjects));
- input.value="";renderSubjects();renderHome();
+ input.value="";
+ renderSubjects();
+ renderHome();
 }
+
+function removeSubject(encodedName){
+ const name=decodeURIComponent(encodedName);
+ if(!confirm("Queres retirar "+name+" da tua biblioteca?"))return;
+
+ loadSubjects();
+ subjects=subjects.filter(s=>s.name!==name);
+
+ localStorage.setItem("studySubjects",JSON.stringify(subjects));
+ renderSubjects();
+ renderHome();
+}
+
 function openSubject(name){
- loadSubjects();selected=subjects.find(s=>s.name===name);
+ loadSubjects();
+ selected=subjects.find(s=>s.name===name);
  if(!selected)return;
+
  document.getElementById("detailIcon").textContent=selected.icon;
  document.getElementById("detailName").textContent=selected.name;
  document.getElementById("detailDescription").textContent=selected.description;
+
  activeTab="matter";
  document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab==="matter"));
- renderTab();showPage("detail");
+ renderTab();
+ showPage("detail");
 }
+
 function renderTab(){
  const box=document.getElementById("tabContent");
  const key=selected.name+"-"+activeTab;
+
  if(activeTab==="notes"){
-  box.innerHTML=`<h3>Os meus apontamentos ✏️</h3><textarea id="notesArea" placeholder="Escreve os teus apontamentos..."></textarea><div style="text-align:right;margin-top:10px"><button class="primary" onclick="saveNotes()">Guardar apontamentos</button></div><p class="muted" id="savedMessage"></p>`;
+  box.innerHTML=`<h3>Os meus apontamentos ✏️</h3>
+  <textarea id="notesArea" placeholder="Escreve os teus apontamentos..."></textarea>
+  <div style="text-align:right;margin-top:10px">
+  <button class="primary" onclick="saveNotes()">Guardar apontamentos</button>
+  </div><p class="muted" id="savedMessage"></p>`;
+
   document.getElementById("notesArea").value=localStorage.getItem("study-"+key)||"";
  }else{
   const names={matter:"Matéria",summaries:"Resumos",exercises:"Exercícios",exams:"Exames e provas"};
   const descriptions={
-   matter:"Os conteúdos e capítulos desta disciplina serão organizados nesta área. Podes adicionar materiais à tua biblioteca à medida que forem preparados e verificados.",
+   matter:"Os conteúdos e capítulos desta disciplina serão organizados nesta área.",
    summaries:"Aqui podes organizar os teus resumos de estudo.",
    exercises:"Aqui ficarão exercícios de aprendizagem e consolidação.",
    exams:"Aqui poderás organizar provas e exames oficiais por tema e ano."
   };
-  box.innerHTML=`<h3>${names[activeTab]} de ${selected.name}</h3><div class="empty"><div style="font-size:35px">📚</div><p>${descriptions[activeTab]}</p></div>`;
+
+  box.innerHTML=`<h3>${names[activeTab]} de ${selected.name}</h3>
+  <div class="empty"><div style="font-size:35px">📚</div><p>${descriptions[activeTab]}</p></div>`;
  }
 }
+
 function saveNotes(){
  const key=selected.name+"-"+activeTab;
  localStorage.setItem("study-"+key,document.getElementById("notesArea").value);
  document.getElementById("savedMessage").textContent="✓ Apontamentos guardados neste dispositivo.";
 }
+
 document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>{
  activeTab=b.dataset.tab;
  document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));
  renderTab();
 }));
+
 const tasks=["Organizar o estudo da semana","Rever os conteúdos estudados"];
-document.getElementById("taskList").innerHTML=tasks.map((t,i)=>`<div class="topic"><input type="checkbox" id="task${i}"><label for="task${i}">${t}</label></div>`).join("");
-renderLevels();renderNextFields();renderHome();renderSubjects();
+
+document.getElementById("taskList").innerHTML=tasks.map((t,i)=>
+ `<div class="topic"><input type="checkbox" id="task${i}"><label for="task${i}">${t}</label></div>`
+).join("");
+
+renderLevels();
+renderNextFields();
+renderHome();
+renderSubjects();
+
 if(!profile)showPage("profile");
 </script>
 </body>
 </html>
-
 
